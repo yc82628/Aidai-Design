@@ -220,6 +220,8 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-heig
   height: 100%;
   object-fit: cover;
 }
+.screen__video { opacity: 0; transition: opacity .4s; }   /* poster shows until the video really plays */
+.screen__video.is-playing { opacity: 1; }
 .screen__play {
   position: absolute;
   left: 16px;
@@ -441,7 +443,148 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-heig
   color: #6d6d69;
 }
 
+/* Title page: the title on the left, the story and facts on the right, like a printed spread */
+.project__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+.project__story p { margin: 0 0 14px; max-width: 48ch; }
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.facts dt { padding-top: 2px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+.project__stage--wide { grid-template-columns: minmax(0, 1fr); padding-right: calc(var(--gutter) + 24px); }
+
 .project__stills { padding: 8px var(--gutter) 0; background: var(--stage); }
+.project__stills--solo { padding-top: clamp(48px, 7vw, 96px); }
+
+/* Thumbnails under the Ember: pick a still to burn through to */
+.strip {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0 clamp(48px, 7vw, 96px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.strip button {
+  flex: 0 0 auto;
+  width: clamp(64px, 8vw, 112px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #151517;
+  opacity: .45;
+  cursor: pointer;
+  transition: opacity .3s, box-shadow .3s;
+}
+.strip img { width: 100%; height: 100%; object-fit: cover; }
+.strip button:hover { opacity: .85; }
+.strip button[aria-current="true"] { opacity: 1; box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* ---------- Work: chapter dividers ---------- */
+.chapter {
+  min-height: 70svh;
+  display: grid;
+  align-content: space-between;
+  gap: 40px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.chapter .labels { color: #a9a9a4; }
+.chapter__body { display: flex; align-items: flex-end; gap: clamp(16px, 4vw, 56px); flex-wrap: wrap; }
+.chapter__num {
+  font: 500 clamp(96px, 22vw, 320px)/.78 var(--display);
+  letter-spacing: -.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+.chapter__title { font-size: clamp(40px, 8vw, 128px); letter-spacing: -.05em; text-transform: uppercase; line-height: .85; }
+.chapter__desc { max-width: 46ch; margin: 18px 0 0; color: #a9a9a4; }
+.index__chapter a {
+  display: block;
+  padding: 28px 0 10px;
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.index__chapter a:hover { padding-left: 0; color: var(--ink); }
+
+/* ---------- Work: motion graphics cards ---------- */
+.motion__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) clamp(16px, 2.5vw, 40px);
+}
+.clip { display: grid; gap: 12px; align-content: start; scroll-margin-top: 72px; }
+.clip p { margin: 0; max-width: 56ch; color: var(--muted); font-size: 15px; }
+.clip__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #151517;
+  cursor: pointer;
+}
+.clip__media img,
+.clip__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease), opacity .3s;
+}
+.clip__media video { opacity: 0; }
+.clip.is-playing .clip__media video { opacity: 1; }
+@media (hover: hover) { .clip__media:hover img { transform: scale(1.04); } }
+.clip__media:hover .screen__play,
+.clip__media:focus-visible .screen__play { background: var(--accent); }
+.clip__labels { margin-top: 6px; color: var(--muted); }
+.clip__title { font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.04em; }
+
+/* ---------- Work: 2D art wall ---------- */
+.art { padding-top: clamp(40px, 5vw, 64px); }
+.art__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.art__wall { columns: 4 220px; column-gap: 12px; margin-top: 28px; }
+.art__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: #e6e5e1;
+  break-inside: avoid;
+  cursor: zoom-in;
+  animation: fade .4s var(--ease);
+}
+.art__item img { width: 100%; height: auto; }
+.art__item .tag { position: absolute; left: 8px; bottom: 8px; opacity: 0; transition: opacity .3s; }
+.art__item:hover .tag,
+.art__item:focus-visible .tag { opacity: 1; }
 
 /* Ember Reveal: hover to peek through a smouldering hole, click to burn through to the next image */
 .ember {
@@ -453,6 +596,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-heig
 }
 .ember.is-peeking { cursor: none; }   /* the canvas draws a glowing coal and peek hole instead */
 .ember canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ember--contain { aspect-ratio: 3 / 2; max-height: 82svh; }   /* renders shown whole, never cropped */
 .screen .ember { position: absolute; inset: 0; aspect-ratio: auto; }   /* fills the showreel panel */
 .screen .ember__count { bottom: auto; top: 12px; }   /* clear of the play button */
 .ember__hint,
@@ -542,6 +686,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-heig
 .viewer__frame video { max-height: 76svh; width: auto; max-width: 100%; }
 .viewer__frame video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .viewer__frame img.is-swapping { animation: fade .4s var(--ease); }
+.viewer__embed { width: 100%; max-height: 76svh; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .viewer__empty {
   margin: 0;
   width: 100%;
@@ -580,6 +725,13 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-heig
   .snip__meta span:first-child { font-size: 15px; }
   .snip__meta span:last-child { font-size: 12px; }
   .project__stage { grid-template-columns: 1fr; }
+  .project__stage--wide { padding-right: var(--gutter); }
+  .project__head { grid-template-columns: 1fr; }
+  .project__cover { min-height: auto; }
+  .motion__grid { grid-template-columns: 1fr; }
+  .art__wall { columns: 2; column-gap: 8px; }
+  .art__item { margin-bottom: 8px; }
+  .chapter { min-height: 56svh; }
   .stage__vertical { display: none; }
   .orbits { top: 14%; right: -30vw; width: 110vw; }
   .viewer__nav { position: absolute; bottom: calc(12px + env(safe-area-inset-bottom)); }

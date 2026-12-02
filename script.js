@@ -4,26 +4,8 @@ const canHover = window.matchMedia("(hover: hover)").matches;
 const page = document.body.dataset.page;
 
 // ---------- Placeholder art ----------
-// Generated in the browser so the base never depends on an outside image service.
-// Replace with real files by giving each project a `poster` and `stills`, e.g. "images/moth-01.jpg".
+// Only the About portrait is still a placeholder.
 const svgURI = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
-
-function shotArt(hue, seed) {
-  const r = 150 + (seed % 2) * 50;
-  const cx = 520 + (seed % 3) * 220;
-  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-    <defs>
-      <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 25% 22%)"/><stop offset="1" stop-color="hsl(${hue + 30} 30% 7%)"/></linearGradient>
-      <radialGradient id="b" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(${hue + 180} 55% 78%)"/><stop offset="1" stop-color="hsl(${hue + 200} 40% 22%)"/></radialGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#s)"/>
-    <rect y="620" width="1600" height="280" fill="hsl(${hue} 20% 6%)"/>
-    <ellipse cx="${cx}" cy="626" rx="${r * 1.15}" ry="${r * 0.16}" fill="rgba(0,0,0,.4)"/>
-    <circle cx="${cx}" cy="${620 - r}" r="${r}" fill="url(#b)"/>
-    <circle cx="${cx + 6}" cy="${616 - r}" r="${r}" fill="none" stroke="hsl(${hue + 40} 80% 80%)" stroke-width="4" opacity=".35"/>
-    <rect x="${cx + r + 110}" y="490" width="130" height="130" fill="url(#b)" transform="rotate(-8 ${cx + r + 175} 555)"/>
-  </svg>`);
-}
 
 const portraitArt = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
   <rect width="800" height="1000" fill="#2a2a2c"/>
@@ -31,40 +13,131 @@ const portraitArt = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
   <path d="M130 1000c0-190 120-330 270-330s270 140 270 330z" fill="#56565a"/>
 </svg>`);
 
-// ---------- Showreel ----------
-// Set to the reel file once it exists, e.g. "videos/showreel.mp4".
-const REEL = null;
+// ---------- Media ----------
+// Aidai's files live in images/ and videos/ (copied from the old Wix site).
+// Every still has a full image (1.webp) and a small thumbnail beside it (1-thumb.webp).
+const shot = (folder, name) => ({ full: `images/${folder}/${name}.webp`, thumb: `images/${folder}/${name}-thumb.webp` });
+const shots = (folder, count) => Array.from({ length: count }, (_, i) => shot(folder, i + 1));
 
-// ---------- Projects ----------
-// Placeholder list. Edit this array to add, remove or reorder projects.
-// `featured` projects appear as snippets on the home page.
-// `loop` is a short muted clip that plays inline; `video` is the full clip for the viewer.
-// `slug` is the project's anchor on the Work page (work.html#slug).
+// ---------- Showreel ----------
+// The reel on YouTube. Use { type: "video", src: "videos/showreel.mp4" } for a file instead.
+const REEL = { type: "youtube", src: "oyo0PZplCwE" };
+
+// ---------- Projects (3D animation and 3D stills) ----------
+// Each one gets a spread on the Work page: title page with the story and facts,
+// the video on a black stage (if it has one), then its stills as an Ember Reveal with a strip.
+// `poster` defaults to the first still. `featured` projects also appear on the home page.
+// `slug` is the anchor (work.html#slug) and the name of its folder in images/.
 const PROJECTS = [
-  { slug: "moth-and-lantern", title: "Moth & Lantern", kind: "Character animation", studio: "Short film", year: 2026, hue: 24, featured: true,
-    highlight: "Acting shot", blurb: "Placeholder. One or two lines on the shot: what the character feels, what Aidai was responsible for, what was hard.",
-    tools: ["Maya", "Arnold"], loop: null, video: null },
-  { slug: "tidewalker", title: "Tidewalker", kind: "Creature animation", studio: "Game cinematic", year: 2026, hue: 200, featured: true,
-    highlight: "Creature", blurb: "Placeholder. Weight, gait and the moment the creature turns to camera.",
-    tools: ["Maya", "Unreal"], loop: null, video: null },
-  { slug: "paper-kite", title: "Paper Kite", kind: "Animation & lighting", studio: "Commercial", year: 2025, hue: 330, featured: true,
-    highlight: "Commercial", blurb: "Placeholder. A 15-second spot: concept, animation and final lighting.",
-    tools: ["Blender", "Cycles"], loop: null, video: null },
-  { slug: "forge", title: "Forge", kind: "Body mechanics", studio: "Personal", year: 2025, hue: 12, featured: true,
-    highlight: "Body mechanics", blurb: "Placeholder. A heavy lift, from blocking to polish.",
-    tools: ["Maya"], loop: null, video: null },
-  { slug: "night-market", title: "Night Market", kind: "Crowd & background", studio: "Feature (freelance)", year: 2024, hue: 268, featured: false,
-    highlight: "Crowd", blurb: "Placeholder. Background performances that keep a busy frame alive.",
-    tools: ["Houdini", "Maya"], loop: null, video: null },
-].map((p, i) => ({
-  ...p,
-  poster: p.poster || shotArt(p.hue, i),
-  stills: p.stills || [shotArt(p.hue + 20, i + 1), shotArt(p.hue - 25, i + 2), shotArt(p.hue + 50, i)],
-}));
+  {
+    slug: "plough-fan", chapter: "animation", featured: true,
+    title: "Plough Fan", kind: "Prop design · Turntable", tag: "Prop design",
+    tools: ["Maya"], facts: [["Material", "Wood"]],
+    story: [
+      "The idea circles around the Stone Age, when farming was just becoming a new thing and our ancestors started inventing tools to help with everyday tasks.",
+      "I took two inventions from that era and combined them into one smart working object for farmers.",
+    ],
+    poster: "images/plough-fan/poster.webp", loop: "videos/plough-fan.mp4", video: "videos/plough-fan.mp4",
+    stills: shots("plough-fan", 3),
+  },
+  {
+    slug: "calla-lily", chapter: "animation", featured: true,
+    title: "Calla Lily", kind: "Look development · VFX", tag: "VFX collaboration",
+    tools: ["Maya", "ZBrush", "Blender", "Nuke"],
+    facts: [["Material", "Glass"], ["Inspiration", "Dale Chihuly's glass flowers"], ["Made with", "A visual effects student"]],
+    story: [
+      "A collaborative project with a visual effects student.",
+      "My model had a complicated number of vertices, and together we still managed a great mix of shots.",
+    ],
+    loop: "videos/calla-lily.mp4", video: "videos/calla-lily.mp4",
+    stills: shots("calla-lily", 3),
+  },
+  {
+    slug: "flora-for-you", chapter: "animation", featured: true,
+    title: "Flora for You", kind: "Game environment asset", tag: "Game asset",
+    tools: ["Maya"], facts: [["For", "A Bone To Pick, a game by Sam Roe"], ["Setting", "A New York street in the 80s"]],
+    story: [
+      "A building asset for my lecturer Sam Roe's game, A Bone To Pick.",
+      "A flower shop with everything it needs to brighten up one of New York's best streets in the 80s.",
+    ],
+    poster: "images/flora-for-you/poster.webp", loop: "videos/flora-for-you.mp4", video: "videos/flora-for-you.mp4",
+    stills: shots("flora-for-you", 3),
+  },
+  {
+    slug: "rain-doll", chapter: "stills", featured: true,
+    title: "Rain Doll", kind: "Teru teru bōzu · Still renders", tag: "Still renders",
+    tools: ["Maya"], facts: [["Textures", "Cotton, rain on a window"]],
+    story: [
+      "A small traditional handmade doll that originated in Japan's Edo period.",
+      "It's usually made of cloth or paper and hung on rainy days to bring good weather.",
+    ],
+    stills: shots("rain-doll", 5),
+  },
+  {
+    slug: "rooms", chapter: "stills",
+    title: "Rooms", kind: "Interiors · Material study", tag: "Look development",
+    tools: ["Maya"], facts: [["Focus", "aiStandardSurface materials in Hypershade"]],
+    story: [
+      "One of my practice projects on the ai Standard Surface shader.",
+      "It led me to build a few rooms and unlock some new knowledge about materials in Hypershade.",
+    ],
+    stills: shots("rooms", 5),
+  },
+  {
+    slug: "japanese-mask", chapter: "stills",
+    title: "Japanese Mask", kind: "Digital sculpture", tag: "Sculpture",
+    tools: ["ZBrush"], facts: [],
+    story: [
+      "Japanese samurai wore a variety of masks. The somen covers the whole face. The menpo is a half mask that covers the face from the nose to the chin, and the hanbō covers only the area between the nose and the chin.",
+    ],
+    stills: shots("japanese-mask", 2),
+  },
+].map((p) => ({ ...p, poster: p.poster || p.stills[0].full }));
+
+// ---------- Motion graphics ----------
+// Short pieces shown as cards. `youtube` is a video id; `video` is a file.
+const MOTION = [
+  {
+    slug: "after-effects", label: "Mission", title: "Get to Know After Effects", tools: ["After Effects"],
+    story: ["A few text effects, tried out to learn how to use them in future work."],
+    poster: "images/motion/after-effects.webp", loop: "videos/after-effects.mp4", video: "videos/after-effects.mp4",
+  },
+  {
+    slug: "dark-journey", label: "Vision", title: "Dark Journey", tools: ["After Effects"],
+    story: ["A quick animation about a tiny fear of mine. Whenever I ride the Tube, I fear that something might touch the train's windows from the darkness."],
+    youtube: "Vcnk0Xoacug",
+  },
+  {
+    slug: "rain-in-forest", label: "Simulation", title: "Rain in the Forest", tools: ["After Effects"],
+    story: ["I'm interested in simulations and love the FX tabs in After Effects: quick and easy. (Trying that in 3D, Maya would definitely crash midway.)"],
+    youtube: "qg9DoN8bWNM",
+  },
+  {
+    slug: "apple", label: "Memory", title: "Apple", tools: ["Maya", "After Effects"],
+    story: [
+      "In winter I always had warm homemade juice made from dried apples and pears. Thinking back, I imagine an apple falling right into a cup and turning soft, steaming because it's hot while outside it's cold and snowy.",
+      "The fall was animated in 3D; the snow was done in After Effects.",
+    ],
+    youtube: "jh3Yw1VKVCY",
+  },
+].map((m) => ({ ...m, poster: m.poster || `https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg` }));
+
+// ---------- 2D art and animation ----------
+// A filterable wall: images/art/01.webp, 02.webp… in this order. `tag` sets which filter shows it.
+const ART = [
+  "Illustration", "Illustration", "Characters", "Illustration", "Animation", "Characters", "Illustration", "Illustration",
+  "Characters", "Storyboards", "Illustration", "Illustration", "Characters", "Studies", "Illustration", "Studies",
+  "Illustration", "Characters", "Studies", "Illustration", "Storyboards", "Characters", "Animation",
+].map((tag, i) => {
+  const name = String(i + 1).padStart(2, "0");
+  return name === "05"   // an animated GIF: shown as it is
+    ? { tag, full: "images/art/05.gif", thumb: "images/art/05.gif" }
+    : { tag, ...shot("art", name) };
+});
 
 document.querySelectorAll(".js-year").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-// ---------- Viewer (videos and stills) ----------
+// ---------- Viewer (videos, YouTube and stills) ----------
 const viewer = document.getElementById("viewer");
 let viewerItems = [];
 let viewerIndex = 0;
@@ -74,6 +147,7 @@ function showItem(i) {
   const img = document.getElementById("viewer-img");
   const video = document.getElementById("viewer-video");
   const empty = document.getElementById("viewer-empty");
+  let embed = viewer.querySelector(".viewer__embed");
   viewerIndex = (i + viewerItems.length) % viewerItems.length;
   const item = viewerItems[viewerIndex];
   video.pause();
@@ -81,13 +155,29 @@ function showItem(i) {
   img.hidden = item.type !== "image";
   video.hidden = item.type !== "video" || !item.src;
   empty.hidden = item.type !== "video" || Boolean(item.src);
+  if (item.type === "youtube") {
+    if (!embed) {
+      embed = document.createElement("iframe");
+      embed.className = "viewer__embed";
+      embed.title = "Video player";
+      embed.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      embed.allowFullscreen = true;
+      embed.referrerPolicy = "strict-origin-when-cross-origin";
+      viewer.querySelector(".viewer__frame").appendChild(embed);
+    }
+    embed.hidden = false;
+    embed.src = `https://www.youtube-nocookie.com/embed/${item.src}?autoplay=1&rel=0&playsinline=1`;
+  } else if (embed) {
+    embed.hidden = true;
+    embed.removeAttribute("src");
+  }
   if (item.type === "image") {
     img.src = item.src;
     img.alt = item.caption;
     img.classList.remove("is-swapping");
     void img.offsetWidth; // restart the fade-in
     img.classList.add("is-swapping");
-  } else if (item.src) {
+  } else if (item.type === "video" && item.src) {
     video.src = item.src;
     video.play().catch(() => {});
   }
@@ -109,6 +199,7 @@ function closeViewer() {
   video.pause();
   video.removeAttribute("src");
   video.load();
+  viewer.querySelector(".viewer__embed")?.removeAttribute("src");   // stops YouTube
   viewer.hidden = true;
   document.body.classList.remove("no-scroll");
   viewerOpener?.focus();
@@ -158,6 +249,7 @@ function loadImg(src) {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);   // a missing image is skipped, not fatal
     img.src = src;
   });
 }
@@ -170,13 +262,18 @@ function fitCanvas(canvas) {
   return { w: canvas.width, h: canvas.height, dpr };
 }
 
-function drawCover(ctx, img, w, h) {
-  const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+// "cover" fills the frame (cropping); "contain" shows the whole image on the stage colour
+function drawFit(ctx, img, w, h, fit = "cover") {
+  const k = (fit === "contain" ? Math.min : Math.max)(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * k, dh = img.naturalHeight * k;
+  if (fit === "contain") {
+    ctx.fillStyle = "#151517";
+    ctx.fillRect(0, 0, w, h);
+  }
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
 }
 
-function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
+function emberReveal(stage, srcs, { autoplay = 0, fit = "cover", onChange = null } = {}) {
   const canvas = stage.querySelector("canvas");
   const count = stage.querySelector(".ember__count");
   const ctx = canvas.getContext("2d");
@@ -187,7 +284,7 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
   let imgs = [];
   let size = fitCanvas(canvas);
   let current = 0;
-  let burn = null;   // { x, y, r0, start }
+  let burn = null;   // { x, y, r0, to, start }
   let autoBurned = false;
   let lastBurnEnd = 0;
   // the cursor (in canvas pixels) and the peek hole that trails it
@@ -241,13 +338,18 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
     }
   }
 
-  const updateCount = () => { if (count) count.textContent = `${current + 1} / ${srcs.length}`; };
+  const paint = (img) => drawFit(ctx, img, size.w, size.h, fit);
+  const updateCount = () => {
+    if (count) count.textContent = `${current + 1} / ${imgs.length || srcs.length}`;
+    onChange?.(current);
+  };
+  const after = () => (current + 1) % imgs.length;
 
   function frame(time) {
     if (!imgs.length) return;
     const { w, h, dpr } = size;
     const t = time / 1000;
-    const next = imgs[(current + 1) % imgs.length];
+    const next = imgs[burn ? burn.to : after()];
     ctx.clearRect(0, 0, w, h);
 
     // the peek hole eases after the cursor, and closes when it leaves or a burn starts
@@ -258,12 +360,12 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
     peek.r += (peekTarget - peek.r) * 0.14;
 
     if (!burn || time < burn.start) {
-      drawCover(ctx, imgs[current], w, h);
+      paint(imgs[current]);
       if (peek.r > 1) {
         ctx.save();
         holePath(peek.x, peek.y, peek.r, t);
         ctx.clip();
-        drawCover(ctx, next, w, h);
+        paint(next);
         ctx.restore();
         drawRim(peek.x, peek.y, peek.r, t);
         // sparks fly off as it moves, plus the odd one while it sits still
@@ -273,19 +375,19 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
     } else {
       const p = Math.min((time - burn.start) / DURATION, 1);
       const r = burn.r0 + p * p * (Math.hypot(w, h) * 1.1 - burn.r0);
-      drawCover(ctx, next, w, h);
+      paint(next);
       // current image everywhere except inside the hole
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, w, h);
       holePath(burn.x, burn.y, r, t);
       ctx.clip("evenodd");
-      drawCover(ctx, imgs[current], w, h);
+      paint(imgs[current]);
       ctx.restore();
       drawRim(burn.x, burn.y, r, t);
       if (r > 4) shed(burn.x, burn.y, r, t, 6);
       if (p >= 1) {
-        current = (current + 1) % imgs.length;
+        current = burn.to;
         burn = null;
         lastBurnEnd = time;
         updateCount();
@@ -317,15 +419,15 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
     }
   }
 
-  function burnAt(x, y, r0 = 0) {
-    if (burn || !imgs.length) return;
+  function burnAt(x, y, r0 = 0, to = after()) {
+    if (burn || imgs.length < 2 || to === current) return;
     stage.classList.add("is-used");
-    if (reduceMotion) {   // no fire: just show the next image
-      current = (current + 1) % imgs.length;
+    if (reduceMotion) {   // no fire: just show the image
+      current = to;
       updateCount();
       return frame(performance.now());
     }
-    burn = { x, y, r0, start: performance.now() };
+    burn = { x, y, r0, to, start: performance.now() };
     peek.r = 0;
   }
 
@@ -368,21 +470,55 @@ function emberReveal(stage, srcs, { autoplay = 0 } = {}) {
 
   updateCount();
   Promise.all(srcs.map(loadImg)).then((loaded) => {
-    imgs = loaded;
+    imgs = loaded.filter(Boolean);
+    if (!imgs.length) return;
+    updateCount();
     frame(0);
     whileVisible(stage, (time) => {
       if (!autoBurned && !reduceMotion) {
         autoBurned = true;
-        burn = { x: size.w * 0.5, y: size.h * 0.55, r0: 0, start: time + 900 };
+        if (imgs.length > 1) burn = { x: size.w * 0.5, y: size.h * 0.55, r0: 0, to: after(), start: time + 900 };
       } else if (autoplay && !burn && !pointer.inside && !reduceMotion && time - lastBurnEnd > autoplay) {
         // next one starts from a random spot so it doesn't feel mechanical
-        burn = { x: size.w * (0.25 + Math.random() * 0.5), y: size.h * (0.3 + Math.random() * 0.4), r0: 0, start: time };
+        burn = { x: size.w * (0.25 + Math.random() * 0.5), y: size.h * (0.3 + Math.random() * 0.4), r0: 0, to: after(), start: time };
       }
       frame(time);
     });
   });
 
-  return { current: () => current };
+  return {
+    current: () => current,
+    // burn from the centre to image i (used by the strip of thumbnails)
+    go: (i) => burnAt(size.w / 2, size.h / 2, 0, i),
+  };
+}
+
+// ---------- Hover loops ----------
+// Tiles with a muted loop play it on hover, or while on screen on phones
+function playOnHover(tiles) {
+  const play = (tile) => {
+    const v = tile.querySelector("video");
+    if (!v || reduceMotion) return;
+    if (!v.src) v.src = v.dataset.src;
+    v.play().then(() => tile.classList.add("is-playing")).catch(() => {});
+  };
+  const stop = (tile) => {
+    const v = tile.querySelector("video");
+    if (!v) return;
+    v.pause();
+    tile.classList.remove("is-playing");
+  };
+  if (canHover) {
+    tiles.forEach((t) => {
+      t.addEventListener("mouseenter", () => play(t));
+      t.addEventListener("mouseleave", () => stop(t));
+    });
+  } else {
+    const inView = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? play(e.target) : stop(e.target)));
+    }, { threshold: 0.6 });
+    tiles.forEach((t) => inView.observe(t));
+  }
 }
 
 // ---------- Home ----------
@@ -392,7 +528,7 @@ if (reelEmber) {
   emberReveal(reelEmber, PROJECTS.filter((p) => p.featured).map((p) => p.poster), { autoplay: 4500 });
   const reelPlay = document.getElementById("reel-play");
   reelPlay.addEventListener("click", () => {
-    openViewer([{ type: "video", src: REEL, caption: "Showreel" }], 0, reelPlay);
+    openViewer([REEL ? { ...REEL, caption: "Showreel" } : { type: "video", src: null, caption: "Showreel" }], 0, reelPlay);
   });
 }
 
@@ -407,102 +543,182 @@ if (snippets) {
       <span class="snip__media">
         <img src="${p.poster}" alt="" loading="lazy">
         ${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}
-        ${p.loop || p.video ? `<span class="tag snip__badge">Video</span>` : ""}
+        ${p.loop ? `<span class="tag snip__badge">Video</span>` : ""}
       </span>
-      <span class="snip__meta"><span>${p.title}</span><span>${p.kind}</span></span>`;
+      <span class="snip__meta"><span>${p.title}</span><span>${p.tag}</span></span>`;
     snippets.appendChild(tile);
   });
-
-  // Snippets with a loop play it on hover, or while on screen on phones
-  const play = (tile) => {
-    const v = tile.querySelector("video");
-    if (!v || reduceMotion) return;
-    if (!v.src) v.src = v.dataset.src;
-    v.play().then(() => tile.classList.add("is-playing")).catch(() => {});
-  };
-  const stop = (tile) => {
-    const v = tile.querySelector("video");
-    if (!v) return;
-    v.pause();
-    tile.classList.remove("is-playing");
-  };
-  const tiles = snippets.querySelectorAll(".snip");
-  if (canHover) {
-    tiles.forEach((t) => {
-      t.addEventListener("mouseenter", () => play(t));
-      t.addEventListener("mouseleave", () => stop(t));
-    });
-  } else {
-    const inView = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? play(e.target) : stop(e.target)));
-    }, { threshold: 0.6 });
-    tiles.forEach((t) => inView.observe(t));
-  }
+  playOnHover(snippets.querySelectorAll(".snip"));
 
   document.getElementById("work-door-desc").textContent =
-    `${PROJECTS.length} projects, each with its shots, breakdown and stills.`;
+    `${PROJECTS.length + MOTION.length} projects and ${ART.length} drawings: 3D animation, stills, motion graphics and 2D art.`;
 }
 
 // ---------- Work ----------
+// Four chapters, following the old site's sections. Each kind of work gets its own layout:
+//   3D Animation and 3D Stills: a spread per project (story, video, stills)
+//   Motion Graphics: cards that play in the viewer
+//   2D Art & Animation: a filterable wall
+const CHAPTERS = [
+  { id: "animation", title: "3D Animation", desc: "Models brought to life in Maya: a prop turntable, a VFX collaboration and a game asset." },
+  { id: "stills", title: "3D Stills", desc: "Still renders. Modelling, sculpting, materials and light." },
+  { id: "motion", title: "Motion Graphics", desc: "Compositing and editing in After Effects, picked up alongside 3D studies." },
+  { id: "art", title: "2D Art & Animation", desc: "Illustration, character design, life studies and storyboards." },
+];
+
 const indexList = document.getElementById("index-list");
 const projectsEl = document.getElementById("projects");
 if (projectsEl) {
   const pad = (n) => String(n).padStart(2, "0");
-  document.getElementById("work-count").textContent = `${pad(PROJECTS.length)} projects`;
-  const embers = [];
+  const total = PROJECTS.length + MOTION.length;
+  document.getElementById("work-count").textContent = `${pad(total)} projects · ${ART.length} drawings`;
+  const embers = {};
+  let n = 0;
 
-  PROJECTS.forEach((p, i) => {
-    indexList.insertAdjacentHTML("beforeend", `
-      <li><a href="#${p.slug}"><span>${pad(i + 1)}</span><span>${p.title}</span><span>${p.kind} · ${p.year}</span></a></li>`);
+  const factsHTML = (p) => `<dl class="facts">${[["Software", p.tools.join(", ")], ...p.facts]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 
-    const article = document.createElement("article");
-    article.className = "project";
-    article.id = p.slug;
-    article.innerHTML = `
+  function chapterHTML(c, i, count) {
+    return `
+      <section class="panel chapter" id="${c.id}">
+        <div class="labels"><span>( Chapter ${pad(i + 1)} )</span><span>${count}</span></div>
+        <div class="chapter__body reveal">
+          <span class="chapter__num" aria-hidden="true">${pad(i + 1)}</span>
+          <div>
+            <h2 class="chapter__title">${c.title}</h2>
+            <p class="chapter__desc">${c.desc}</p>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function projectHTML(p, num) {
+    const film = Boolean(p.video);
+    return `
       <header class="panel project__cover">
-        <div class="labels"><span>${pad(i + 1)} / ${pad(PROJECTS.length)}</span><span>${p.studio} · ${p.year}</span></div>
-        <div class="reveal">
-          <h2 class="project__title">${p.title}</h2>
-          <p class="project__kind">( ${p.kind} )</p>
+        <div class="labels"><span>${pad(num)} / ${pad(total)}</span><span>${p.tag}</span></div>
+        <div class="project__head">
+          <div class="reveal">
+            <h3 class="project__title">${p.title}</h3>
+            <p class="project__kind">( ${p.kind} )</p>
+          </div>
+          <div class="project__story reveal">
+            ${p.story.map((s) => `<p>${s}</p>`).join("")}
+            ${factsHTML(p)}
+          </div>
         </div>
       </header>
-      <div class="panel panel--dark project__stage">
+      ${film ? `
+      <div class="panel panel--dark project__stage project__stage--wide">
         <div class="screen reveal">
-          <img class="screen__poster" src="${p.poster}" alt="${p.title} (placeholder)">
-          ${p.loop ? `<video class="screen__video autoplay" src="${p.loop}" muted loop playsinline preload="metadata"></video>` : ""}
-          <button class="screen__play" data-project="${i}"><span aria-hidden="true"></span>Play with sound</button>
-        </div>
-        <div class="stage__text reveal">
-          <span class="tag">${p.highlight}</span>
-          <p>${p.blurb}</p>
-          <ul class="stage__tools">${p.tools.map((t) => `<li>${t}</li>`).join("")}</ul>
+          <img class="screen__poster" src="${p.poster}" alt="${p.title}">
+          <video class="screen__video autoplay" src="${p.loop}" muted loop playsinline preload="metadata"></video>
+          <button class="screen__play" data-play="${p.slug}"><span aria-hidden="true"></span>Watch full screen</button>
         </div>
         <span class="stage__vertical" aria-hidden="true">( ${p.kind} )</span>
-      </div>
-      <div class="project__stills">
-        <div class="ember" tabindex="0" role="button" aria-label="${p.title} stills: show the next one">
+      </div>` : ""}
+      <div class="project__stills${film ? "" : " project__stills--solo"}">
+        <div class="ember${film ? "" : " ember--contain"}" tabindex="0" role="button" aria-label="${p.title} stills: show the next one">
           <canvas aria-hidden="true"></canvas>
           <span class="ember__hint" aria-hidden="true">${canHover ? "Hover to peek, click" : "Tap"} to reveal the next still</span>
           <span class="ember__count"></span>
-          <button class="ember__full" data-project="${i}">View full size</button>
+          <button class="ember__full" data-full="${p.slug}">View full size</button>
+        </div>
+        <div class="strip" role="group" aria-label="${p.title}: pick a still">
+          ${p.stills.map((s, k) => `<button data-still="${k}" aria-label="Still ${k + 1}"><img src="${s.thumb}" alt="" loading="lazy"></button>`).join("")}
         </div>
       </div>`;
-    projectsEl.appendChild(article);
-    embers[i] = emberReveal(article.querySelector(".ember"), p.stills);
+  }
+
+  function motionHTML(m, k) {
+    return `
+      <article class="clip reveal" id="${m.slug}">
+        <button class="clip__media" data-clip="${k}" aria-label="Play ${m.title}">
+          <img src="${m.poster}" alt="" loading="lazy">
+          ${m.loop ? `<video muted loop playsinline preload="none" data-src="${m.loop}"></video>` : ""}
+          <span class="screen__play" aria-hidden="true"><span></span>Play</span>
+        </button>
+        <div class="labels clip__labels"><span>${pad(++n)} — ${m.label}</span><span>${m.tools.join(" · ")}</span></div>
+        <h3 class="clip__title">${m.title}</h3>
+        ${m.story.map((s) => `<p>${s}</p>`).join("")}
+      </article>`;
+  }
+
+  const tags = ["All", ...["Illustration", "Characters", "Studies", "Storyboards", "Animation"].filter((t) => ART.some((a) => a.tag === t))];
+  const artHTML = `
+    <section class="panel art">
+      <div class="art__filters" role="group" aria-label="Filter the drawings">
+        ${tags.map((t) => `<button class="chip" data-filter="${t}" aria-pressed="${t === "All"}">${t}</button>`).join("")}
+      </div>
+      <div class="art__wall">
+        ${ART.map((a, k) => `<button class="art__item" data-art="${k}" data-tag="${a.tag}" aria-label="${a.tag}, open"><img src="${a.thumb}" alt="" loading="lazy"><span class="tag">${a.tag}</span></button>`).join("")}
+      </div>
+    </section>`;
+
+  CHAPTERS.forEach((c, i) => {
+    const items = c.id === "motion" ? MOTION : c.id === "art" ? ART : PROJECTS.filter((p) => p.chapter === c.id);
+    const count = c.id === "art" ? `${ART.length} pieces` : `${items.length} projects`;
+    projectsEl.insertAdjacentHTML("beforeend", chapterHTML(c, i, count));
+    indexList.insertAdjacentHTML("beforeend", `<li class="index__chapter"><a href="#${c.id}">${pad(i + 1)} · ${c.title}</a></li>`);
+
+    if (c.id === "art") {
+      projectsEl.insertAdjacentHTML("beforeend", artHTML);
+      indexList.insertAdjacentHTML("beforeend", `<li><a href="#art"><span>—</span><span>Illustration, characters, studies</span><span>${ART.length} pieces</span></a></li>`);
+    } else if (c.id === "motion") {
+      projectsEl.insertAdjacentHTML("beforeend", `<section class="panel motion"><div class="motion__grid">${MOTION.map(motionHTML).join("")}</div></section>`);
+      MOTION.forEach((m, k) => indexList.insertAdjacentHTML("beforeend",
+        `<li><a href="#${m.slug}"><span>${pad(n - MOTION.length + k + 1)}</span><span>${m.title}</span><span>${m.tools.join(", ")}</span></a></li>`));
+    } else {
+      items.forEach((p) => {
+        n += 1;
+        indexList.insertAdjacentHTML("beforeend", `<li><a href="#${p.slug}"><span>${pad(n)}</span><span>${p.title}</span><span>${p.tag}</span></a></li>`);
+        const article = document.createElement("article");
+        article.className = "project";
+        article.id = p.slug;
+        article.innerHTML = projectHTML(p, n);
+        projectsEl.appendChild(article);
+        const strip = article.querySelectorAll(".strip button");
+        embers[p.slug] = emberReveal(article.querySelector(".ember"), p.stills.map((s) => s.full), {
+          fit: p.video ? "cover" : "contain",
+          onChange: (cur) => strip.forEach((b, k) => b.setAttribute("aria-current", String(k === cur))),
+        });
+      });
+    }
   });
 
+  playOnHover(projectsEl.querySelectorAll(".clip"));
+
+  // Every click on the page's work, in one place
+  const bySlug = (slug) => PROJECTS.find((p) => p.slug === slug);
   projectsEl.addEventListener("click", (e) => {
-    const play = e.target.closest(".screen__play");
-    const full = e.target.closest(".ember__full");
+    const play = e.target.closest("[data-play]");
+    const full = e.target.closest("[data-full]");
+    const pick = e.target.closest("[data-still]");
+    const clip = e.target.closest("[data-clip]");
+    const art = e.target.closest("[data-art]");
+    const chip = e.target.closest("[data-filter]");
     if (play) {
-      const p = PROJECTS[Number(play.dataset.project)];
+      const p = bySlug(play.dataset.play);
       openViewer([{ type: "video", src: p.video, caption: `${p.title} — ${p.kind}` }], 0, play);
     } else if (full) {
-      // Open the viewer on whichever still is showing; the viewer can then step through them all
-      const i = Number(full.dataset.project);
-      const p = PROJECTS[i];
-      const items = p.stills.map((src, k) => ({ type: "image", src, caption: `${p.title} — still ${k + 1} / ${p.stills.length}` }));
-      openViewer(items, embers[i].current(), full);
+      // Open on whichever still is showing; the viewer can then step through them all
+      const p = bySlug(full.dataset.full);
+      const items = p.stills.map((s, k) => ({ type: "image", src: s.full, caption: `${p.title} — still ${k + 1} / ${p.stills.length}` }));
+      openViewer(items, embers[p.slug].current(), full);
+    } else if (pick) {
+      embers[pick.closest(".project").id].go(Number(pick.dataset.still));
+    } else if (clip) {
+      const items = MOTION.map((m) => ({ type: m.youtube ? "youtube" : "video", src: m.youtube || m.video, caption: `${m.title} — ${m.label}` }));
+      openViewer(items, Number(clip.dataset.clip), clip);
+    } else if (art) {
+      // Step through only the drawings the filter is showing
+      const shown = [...projectsEl.querySelectorAll(".art__item:not([hidden])")];
+      const items = shown.map((b) => ({ type: "image", src: ART[b.dataset.art].full, caption: ART[b.dataset.art].tag }));
+      openViewer(items, shown.indexOf(art), art);
+    } else if (chip) {
+      const tag = chip.dataset.filter;
+      projectsEl.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === chip)));
+      projectsEl.querySelectorAll(".art__item").forEach((b) => { b.hidden = tag !== "All" && b.dataset.tag !== tag; });
     }
   });
 
@@ -527,7 +743,10 @@ if (loops.length && !reduceMotion) {
   const watcher = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
   }, { threshold: 0.25 });
-  loops.forEach((v) => watcher.observe(v));
+  loops.forEach((v) => {
+    v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+    watcher.observe(v);
+  });
 }
 
 // ---------- Backdrop menu ----------
@@ -536,10 +755,10 @@ const backdrop = document.getElementById("backdrop");
 const backdropArt = backdrop.querySelector(".backdrop__art");
 const toggleLabel = toggle.querySelector(".menu-toggle__label");
 const MENU_ART = {
-  home: shotArt(210, 1),
+  home: PROJECTS[2].poster,
   work: PROJECTS[0].poster,
   about: portraitArt,
-  contact: PROJECTS[1].poster,
+  contact: PROJECTS[3].poster,
 };
 
 function showMenuArt(key) {
