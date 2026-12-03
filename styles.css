@@ -757,6 +757,7 @@ body[data-page="connect"] {
 .steps h3 { font-size: clamp(26px, 2.2vw, 32px); }
 .steps p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
 body[data-page="connect"] .contact { display: grid; justify-items: center; gap: 12px; text-align: center; }
+body[data-page="connect"] .contact__social { justify-content: center; }   /* stays centred when the links wrap */
 .contact__actions { margin-top: 12px; }
 
 /* ---------- Viewer ---------- */
