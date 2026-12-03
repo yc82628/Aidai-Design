@@ -20,6 +20,8 @@ const SITE = {
   email: "hello@example.com",          // placeholder
   toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
   links: [["Vimeo", "#"], ["ArtStation", "#"], ["Instagram", "#"], ["LinkedIn", "#"]],   // placeholders
+  cover: "calla-lily",                 // the piece that fills the home page (a slug from PROJECTS) and whose journey follows
+  availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };
 
 document.querySelectorAll("[data-site]").forEach((el) => {
@@ -53,11 +55,11 @@ const REEL = { type: "youtube", src: "oyo0PZplCwE" };
 // ---------- Projects (3D animation and 3D stills) ----------
 // Each one gets a spread on the Work page: title page with the story and facts,
 // the video on a black stage (if it has one), then its stills as an Ember Reveal with a strip.
-// `poster` defaults to the first still. `featured` projects also appear on the home page.
+// `poster` defaults to the first still. SITE.cover picks the one on the home page.
 // `slug` is the anchor (work.html#slug) and the name of its folder in images/.
 const PROJECTS = [
   {
-    slug: "plough-fan", chapter: "animation", featured: true,
+    slug: "plough-fan", chapter: "animation",
     title: "Plough Fan", kind: "Prop design · Turntable", tag: "Prop design",
     tools: ["Maya"], facts: [["Material", "Wood"]],
     story: [
@@ -68,7 +70,7 @@ const PROJECTS = [
     stills: shots("plough-fan", 3),
   },
   {
-    slug: "calla-lily", chapter: "animation", featured: true,
+    slug: "calla-lily", chapter: "animation",
     title: "Calla Lily", kind: "Look development · VFX", tag: "VFX collaboration",
     tools: ["Maya", "ZBrush", "Blender", "Nuke"],
     facts: [["Material", "Glass"], ["Inspiration", "Dale Chihuly's glass flowers"], ["Made with", "A visual effects student"]],
@@ -77,10 +79,24 @@ const PROJECTS = [
       "My model had a complicated number of vertices, and together we still managed a great mix of shots.",
     ],
     loop: "videos/calla-lily.mp4", video: "videos/calla-lily.mp4",
+    from: 2,   // the film opens on white: loops start 2 seconds in
     stills: shots("calla-lily", 3),
+    // The journey under the home cover when this is SITE.cover: how the piece came together,
+    // step by step, in Aidai's words. Each step takes an `img` or a `video`.
+    // Sketches, early tests and the attempts that didn't work belong here too: add them as steps.
+    journey: {
+      title: "How <em>Calla Lily</em> came together",
+      intro: "From glass flowers to a short film, made together with a visual effects student.",
+      steps: [
+        { label: "Inspiration", title: "Flowers made of glass", text: "The idea came from Dale Chihuly's glass flowers: a calla lily, made of glass.", img: "images/calla-lily/2.webp" },
+        { label: "The model", title: "Sculpting the lily", text: "I modelled the flower in Maya and ZBrush. My model ended up with a complicated number of vertices.", tools: ["Maya", "ZBrush"], img: "images/calla-lily/1.webp" },
+        { label: "Working together", title: "Into a visual effects pipeline", text: "A collaborative project with a visual effects student. Even with the heavy model, together we still managed a great mix of shots.", tools: ["Blender", "Nuke"], img: "images/calla-lily/3.webp" },
+        { label: "The result", title: "The finished film", text: "Glass, light and the final shots.", video: "videos/calla-lily.mp4", wide: true },
+      ],
+    },
   },
   {
-    slug: "flora-for-you", chapter: "animation", featured: true,
+    slug: "flora-for-you", chapter: "animation",
     title: "Flora for You", kind: "Game environment asset", tag: "Game asset",
     tools: ["Maya"], facts: [["For", "A Bone To Pick, a game by Sam Roe"], ["Setting", "A New York street in the 80s"]],
     story: [
@@ -91,7 +107,7 @@ const PROJECTS = [
     stills: shots("flora-for-you", 3),
   },
   {
-    slug: "rain-doll", chapter: "stills", featured: true,
+    slug: "rain-doll", chapter: "stills",
     title: "Rain Doll", kind: "Teru teru bōzu · Still renders", tag: "Still renders",
     tools: ["Maya"], facts: [["Textures", "Cotton, rain on a window"]],
     story: [
@@ -550,37 +566,77 @@ function playOnHover(tiles) {
 }
 
 // ---------- Home ----------
-const reelEmber = document.getElementById("reel-ember");
-if (reelEmber) {
-  // The hero burns through the featured projects; the corner says which one is showing and links to it
-  const featured = PROJECTS.filter((p) => p.featured);
-  const now = document.getElementById("hero-now");
-  emberReveal(reelEmber, featured.map((p) => p.poster), {
-    autoplay: 4500,
-    onChange: (i) => {
-      const p = featured[i];
-      now.href = `work.html#${p.slug}`;
-      now.querySelector(".hero__now-count").textContent = `${i + 1} / ${featured.length} · ${p.tag}`;
-      now.querySelector(".hero__now-title").textContent = `${p.title} →`;
-    },
-  });
+// One piece fills the first screen (SITE.cover), then its journey, then the rest of the work.
+const coverEl = document.getElementById("cover");
+const coverPiece = PROJECTS.find((p) => p.slug === SITE.cover) || PROJECTS[0];
+if (coverEl) {
+  const p = coverPiece;
+  const poster = document.getElementById("cover-poster");
+  poster.src = p.poster;
+  poster.alt = p.title;
+  document.getElementById("cover-title").textContent = p.title;
+  document.getElementById("cover-kind").textContent = p.kind;
+  const video = document.getElementById("cover-video");
+  if (p.loop) {
+    video.src = p.loop;
+    video.loop = true;
+    video.classList.add("autoplay");   // played and paused by "Inline loops" below
+    if (p.from) video.dataset.from = p.from;
+  } else {
+    video.remove();
+  }
   const reelPlay = document.getElementById("reel-play");
   reelPlay.addEventListener("click", () => {
     openViewer([REEL ? { ...REEL, caption: "Showreel" } : { type: "video", src: null, caption: "Showreel" }], 0, reelPlay);
   });
+
+  const j = p.journey;
+  if (j) {
+    document.getElementById("journey-title").innerHTML = j.title;
+    document.getElementById("journey-intro").textContent = j.intro;
+    const total = String(j.steps.length).padStart(2, "0");
+    document.getElementById("journey-steps").innerHTML = j.steps.map((st, i) => `
+      <li class="step${st.wide ? " step--wide" : ""}">
+        <figure class="step__media reveal">
+          ${st.video
+            ? `<img src="${p.poster}" alt=""><video class="autoplay" src="${st.video}" ${p.from ? `data-from="${p.from}"` : ""} muted loop playsinline preload="metadata" aria-label="${p.title}"></video>`
+            : `<img src="${st.img}" alt="${p.title}: ${st.label.toLowerCase()}" loading="lazy">`}
+        </figure>
+        <div class="step__body reveal">
+          <span class="step__count">${String(i + 1).padStart(2, "0")} — ${total}</span>
+          <p class="eyebrow step__label">${st.label}</p>
+          <h3 class="step__title">${st.title}</h3>
+          <p class="step__text">${st.text}</p>
+          ${st.tools?.length ? `<ul class="tags">${st.tools.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+        </div>
+      </li>`).join("");
+    // After the steps: hear it, or read more about it on the Work page
+    document.getElementById("journey-steps").insertAdjacentHTML("afterend", `
+      <div class="journey__end">
+        ${p.video ? `<button class="btn btn--ink" id="journey-watch"><span class="btn__play" aria-hidden="true"></span>Watch with sound</button>` : ""}
+        <a class="btn btn--outline" href="work.html#${p.slug}">More on ${p.title} <span aria-hidden="true">→</span></a>
+      </div>`);
+    const watch = document.getElementById("journey-watch");
+    watch?.addEventListener("click", () => openViewer([{ type: "video", src: p.video, caption: p.title }], 0, watch));
+  } else {
+    document.getElementById("journey").remove();
+    document.getElementById("journey-link").remove();
+  }
 }
 
 const tilesEl = document.getElementById("tiles");
 if (tilesEl) {
   // Every 3D project, then one tile each for the motion graphics and the 2D art
   const tiles = [
-    ...PROJECTS.map((p) => ({ href: `work.html#${p.slug}`, title: p.title, kind: p.tag, img: p.poster, loop: p.loop })),
+    ...PROJECTS.filter((p) => p !== coverPiece).map((p) => ({ href: `work.html#${p.slug}`, title: p.title, kind: p.tag, img: p.poster, loop: p.loop })),
     { href: "work.html#motion", title: "Motion graphics", kind: `${MOTION.length} short pieces`, img: MOTION[0].poster, loop: MOTION[0].loop },
     { href: "work.html#art", title: "2D art & animation", kind: `${ART.length} drawings`, img: ART[1].full },
   ];
   tiles.forEach((t, i) => {
+    // With an odd number of tiles the first runs full width, so the grid ends without a gap
+    const wide = i === 0 && tiles.length % 2 === 1;
     tilesEl.insertAdjacentHTML("beforeend", `
-      <a class="tile reveal" href="${t.href}" style="transition-delay:${(i % 2) * 90}ms">
+      <a class="tile reveal${wide ? " tile--wide" : ""}" href="${t.href}" style="transition-delay:${(i % 2) * 90}ms">
         <span class="tile__media">
           <img src="${t.img}" alt="" loading="lazy">
           ${t.loop ? `<video muted loop playsinline preload="none" data-src="${t.loop}"></video><span class="tag tile__badge">Video</span>` : ""}
@@ -643,7 +699,7 @@ if (projectsEl) {
       ${film ? `
       <div class="screen reveal">
         <img class="screen__poster" src="${p.poster}" alt="${p.title}">
-        <video class="screen__video autoplay" src="${p.loop}" muted loop playsinline preload="metadata"></video>
+        <video class="screen__video autoplay" src="${p.loop}" ${p.from ? `data-from="${p.from}"` : ""} muted loop playsinline preload="metadata"></video>
         <button class="btn btn--light screen__play" data-play="${p.slug}"><span class="btn__play" aria-hidden="true"></span>Watch full screen</button>
       </div>` : `<div class="reveal">${stillsHTML(p, true)}</div>`}
       <div class="project__body${film ? " project__body--film" : ""}">
@@ -755,6 +811,55 @@ if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).jo
 const socialEl = document.getElementById("social");
 if (socialEl) socialEl.innerHTML = SITE.links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join("");
 
+// ---------- Upcoming ----------
+// What she's making next. Placeholders until Aidai fills them in.
+// status: "progress" (in progress), "planned" or "idea". `img` (a work-in-progress still) is optional.
+const UPCOMING = [
+  { status: "progress", when: "Date", title: "Next short film", text: "Placeholder: a line or two on what it is and where it's at. Work-in-progress stills can go here too.", tags: ["Maya", "Animation"] },
+  { status: "planned", when: "Date", title: "Character series", text: "Placeholder: what's planned, and what she wants to try with it.", tags: ["ZBrush", "Look development"] },
+  { status: "idea", when: "Someday", title: "Illustrated story", text: "Placeholder: an idea she's sketching around.", tags: ["2D", "Storyboards"] },
+];
+const STATUS = { progress: "In progress", planned: "Planned", idea: "Idea" };
+const upEl = document.getElementById("upcoming-list");
+if (upEl) {
+  upEl.innerHTML = UPCOMING.map((u, i) => `
+    <li class="up-card reveal" style="transition-delay:${(i % 3) * 90}ms">
+      ${u.img ? `<figure class="up-card__media"><img src="${u.img}" alt="" loading="lazy"></figure>` : ""}
+      <div class="up-card__top"><span class="status status--${u.status}">${STATUS[u.status]}</span><span>${u.when}</span></div>
+      <h2 class="up-card__title">${u.title}</h2>
+      <p class="up-card__text">${u.text}</p>
+      ${u.tags?.length ? `<ul class="tags">${u.tags.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+    </li>`).join("");
+}
+
+// ---------- Work with (the business page) ----------
+// What she offers, each linking back to examples on the Work page, and how working together goes.
+// The steps are placeholders: change them to how Aidai likes to work.
+const SERVICES = [
+  { title: "3D modelling & look development", text: "Props and objects modelled in Maya and ZBrush, with materials and lighting.", href: "work.html#stills", img: "images/rain-doll/1.webp" },
+  { title: "3D animation", text: "Turntables and short animated pieces, from the model to the final render.", href: "work.html#animation", img: "images/plough-fan/poster.webp" },
+  { title: "Motion graphics", text: "Short animated pieces put together in After Effects.", href: "work.html#motion", img: MOTION[0].poster },
+  { title: "Illustration & 2D", text: "Drawings, character studies and storyboards.", href: "work.html#art", img: ART[1].full },
+];
+const STEPS = [
+  ["Say hello", "Send a short note about the project, the timeline and the budget."],
+  ["Talk it through", "A quick call to agree on what's needed and by when."],
+  ["First look", "Early sketches or blockouts, to check the direction before the final work."],
+  ["Delivery", "Final renders and files, with the agreed rounds of changes."],
+];
+const servicesEl = document.getElementById("services");
+if (servicesEl) {
+  servicesEl.innerHTML = SERVICES.map((sv, i) => `
+    <a class="service reveal" href="${sv.href}" style="transition-delay:${(i % 4) * 80}ms">
+      <img class="service__img" src="${sv.img}" alt="" loading="lazy">
+      <h3 class="service__title">${sv.title}</h3>
+      <p class="service__text">${sv.text}</p>
+      <span class="service__link">See examples →</span>
+    </a>`).join("");
+  document.getElementById("steps").innerHTML = STEPS.map(([title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p></li>`).join("");
+  document.getElementById("enquire").href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project enquiry for ${SITE.name}`)}`;
+}
+
 // ---------- Inline loops (showreel and project stages) ----------
 // Play while on screen, pause when off, so phones don't run every video at once
 const loops = [...document.querySelectorAll("video.autoplay")].filter((v) => v.getAttribute("src"));
@@ -763,6 +868,15 @@ if (loops.length && !reduceMotion) {
     entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
   }, { threshold: 0.25 });
   loops.forEach((v) => {
+    // data-from="2": start (and loop back to) 2 seconds in, e.g. past a white opening
+    const from = Number(v.dataset.from) || 0;
+    if (from) {
+      v.loop = false;
+      const toStart = () => { v.currentTime = from; };
+      if (v.readyState >= 1) toStart();
+      else v.addEventListener("loadedmetadata", toStart, { once: true });
+      v.addEventListener("ended", () => { toStart(); v.play().catch(() => {}); });
+    }
     v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
     watcher.observe(v);
   });
@@ -776,8 +890,9 @@ const toggleLabel = toggle.querySelector(".menu-toggle__label");
 const MENU_ART = {
   home: PROJECTS[2].poster,
   work: PROJECTS[0].poster,
+  upcoming: PROJECTS[3].poster,
   about: portraitArt,
-  contact: PROJECTS[3].poster,
+  connect: PROJECTS[4].poster,
 };
 
 function showMenuArt(key) {
@@ -791,6 +906,7 @@ function setMenu(open) {
   toggle.setAttribute("aria-expanded", String(open));
   toggleLabel.textContent = open ? "Close" : "Menu";
   document.body.classList.toggle("no-scroll", open);
+  document.body.classList.toggle("menu-open", open);
   // Opens over the current page's art, so touch screens (no hover) see it too
   if (open) showMenuArt(page);
   else backdropArt.classList.remove("is-visible");
@@ -815,6 +931,26 @@ document.addEventListener("keydown", (e) => {
     setMenu(false);
   }
 });
+
+// ---------- Top bar and reading progress ----------
+// The current page is underlined. On the home page the bar sits clear over the cover until you scroll past it.
+const topbar = document.querySelector(".topbar");
+topbar.querySelectorAll("a[data-page]").forEach((a) => {
+  if (a.dataset.page === page) a.setAttribute("aria-current", "page");
+});
+const progress = document.createElement("div");
+progress.className = "progress";
+progress.setAttribute("aria-hidden", "true");
+document.body.append(progress);
+function onScroll() {
+  const y = window.scrollY;
+  if (coverEl) topbar.classList.toggle("is-over-art", y < coverEl.offsetHeight - topbar.offsetHeight);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleY(${max > 0 ? Math.min(1, y / max) : 0})`;
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+onScroll();
 
 // ---------- Scroll reveal ----------
 document.querySelectorAll(".section__head, .chapter, .project__head, .project__body, .contact > *, .next__title")

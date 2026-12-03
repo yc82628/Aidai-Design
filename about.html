@@ -12,21 +12,33 @@
 </head>
 <body data-page="about">
 
-  <!-- Corner marks and menu: the same on every page. Text marked data-site comes from SITE in script.js -->
-  <a href="index.html" class="mark" data-site="name">Aidai</a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
-    <span class="menu-toggle__label">Menu</span>
-    <span class="menu-toggle__dot" aria-hidden="true"></span>
-  </button>
+  <!-- Top bar: always visible, so it's clear where you are and where you can go.
+       On phones the links fold into the Menu button. Text marked data-site comes from SITE in script.js -->
+  <header class="topbar">
+    <a href="index.html" class="mark" data-site="name">Aidai</a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="work.html" data-page="work">Work</a>
+      <a href="upcoming.html" data-page="upcoming">Upcoming</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+    <a class="topbar__cta" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__dot" aria-hidden="true"></span>
+    </button>
+  </header>
   <div class="backdrop" id="backdrop" aria-hidden="true">
     <div class="backdrop__art" aria-hidden="true"></div>
     <nav class="backdrop__nav" aria-label="Site">
       <ol>
         <li><a href="index.html" data-page="home"><span>01</span>Home</a></li>
         <li><a href="work.html" data-page="work"><span>02</span>Work</a></li>
-        <li><a href="about.html" data-page="about"><span>03</span>About</a></li>
-        <li><a href="about.html#contact" data-page="contact"><span>04</span>Contact</a></li>
+        <li><a href="upcoming.html" data-page="upcoming"><span>03</span>Upcoming</a></li>
+        <li><a href="about.html" data-page="about"><span>04</span>About</a></li>
       </ol>
+      <!-- The business side sits apart from the art pages -->
+      <a class="backdrop__connect" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span> <span aria-hidden="true">→</span></a>
     </nav>
     <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
   </div>
@@ -65,11 +77,10 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <p class="eyebrow">Contact</p>
-      <h2 class="contact__title">Let's work together</h2>
-      <a class="contact__email js-email" href="mailto:hello@example.com" data-site="email">hello@example.com</a>
-      <ul class="contact__social" id="social"></ul>
+    <!-- Business enquiries live on their own page, so About stays about her -->
+    <section class="section about-connect reveal">
+      <p class="about-connect__text">For commissions, collaborations and studio roles, there's a page for that.</p>
+      <a class="btn btn--ink" href="connect.html"><span>Work with <span data-site="name">Aidai</span></span><span aria-hidden="true">→</span></a>
     </section>
 
     <!-- Next page, so the visit never dead-ends -->
@@ -80,7 +91,10 @@
 
     <footer class="footer">
       <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
-      <span>All work © the artist</span>
+      <nav class="footer__links" aria-label="More">
+        <a href="upcoming.html">Upcoming</a>
+        <a href="connect.html">Work with <span data-site="name">Aidai</span></a>
+      </nav>
     </footer>
 
   </main>

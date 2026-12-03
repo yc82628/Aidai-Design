@@ -4,13 +4,17 @@ Portfolio site for Aidai Seidahmatova, 3D artist and animator. The work and its 
 
 ## The idea
 
-Built for someone from a studio judging her as an artist: **the work is the first thing on every page**. Warm paper background, a serif for names and titles (Instrument Serif), a plain sans for reading (DM Sans), and one ember-orange highlight. A corner **Menu** opens a full-screen menu, and every page ends with a "Next" link.
+Built for someone from a studio judging her as an artist: **the art comes first, and the business side lives on its own page**. Warm paper background, a serif for names and titles (Instrument Serif), a plain sans for reading (DM Sans), and one ember-orange highlight.
+
+Navigation follows two references: a top bar that's always visible with the current page underlined (on phones it folds into a **Menu** button), centred page openings with one accented word, big faint words behind section headings, "01 — 04" counters, and a thin reading-progress line down the right edge. Every page ends with a "Next" link.
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | Her work fills the first screen (an Ember Reveal burning through the featured projects, with the project's name in the corner linking to it), her name and a one-line intro, **Watch showreel** (YouTube) and **See all work**. Then big tiles of every project, and a short hello with links to About and email. |
-| Work | `work.html` | A short heading with chapter buttons, then straight into the work, in four chapters. |
-| About | `about.html` | Name, role, bio, portrait, experience, education, toolkit, contact. |
+| Home | `index.html` | One piece fills the first screen (`SITE.cover`, its film looping), with **Follow its journey** and **Showreel**. Then **the journey**: how that piece came together, step by step. Then big tiles of the rest of the work. No contact details here. |
+| Work | `work.html` | A centred heading with chapter buttons, then the work, in four chapters. |
+| Upcoming | `upcoming.html` | What she's making next, as cards with a status (in progress, planned, idea), plus links to follow along. |
+| About | `about.html` | Name, role, bio, portrait, experience, education, toolkit, and a link to Work with. |
+| Work with | `connect.html` | The business page, in flipped (dark) colours: what she can help with (each linking to examples), how working together goes, email, an enquiry button and links. |
 
 ### How each kind of work is shown (Work page)
 
@@ -25,15 +29,17 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 
 ## Making it for another artist
 
-1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, bio, email, location, toolkit, links). Anything in the HTML marked `data-site="…"` shows that value.
-2. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
-3. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
+1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, bio, email, location, toolkit, links, availability). Anything in the HTML marked `data-site="…"` shows that value.
+2. **Cover:** `SITE.cover` is the slug of the piece on the home page. Its `journey` (in `PROJECTS`) is the story under it: a title, an intro, and steps with a label, title, text, tools and an `img` or `video`. Sketches, tests and failed attempts make the best steps.
+3. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
+4. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
+5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. The Work with colours are set at `body[data-page="connect"]` in `styles.css`.
 
 ## Changing the work
 
 - Media lives in the repo: `images/<project>/1.webp, 2.webp…` with a small `1-thumb.webp` beside each, `images/art/01.webp…` for the drawings, and `videos/<project>.mp4`. `shots("rain-doll", 5)` lists a project's stills. Only the motion-graphics videos and their thumbnails come from YouTube.
 - Adding a still: export it as WebP (about 1600px on the long side) plus a ~320px `-thumb.webp`, and raise the count in `shots(...)`.
-- `PROJECTS`: `title`, `kind`, `tag`, `story` (paragraphs), `tools`, `facts` (pairs like `["Material", "Glass"]`), `stills`, and for animations `poster`, `loop` (plays inline) and `video` (plays in the viewer). `featured: true` puts it in the home hero.
+- `PROJECTS`: `title`, `kind`, `tag`, `story` (paragraphs), `tools`, `facts` (pairs like `["Material", "Glass"]`), `stills`, and for animations `poster`, `loop` (plays inline) and `video` (plays in the viewer). `from: 2` starts its loops 2 seconds in (past a white opening).
 - `MOTION`: `title`, `label`, `story`, `tools`, and `youtube` (a video id) or `video` (a file).
 - `ART`: the filter tag of each drawing, in file order.
 - Showreel: `REEL` is the YouTube id; use `{ type: "video", src: "videos/showreel.mp4" }` for a file.

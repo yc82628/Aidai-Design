@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Upcoming — Aidai Seidahmatova</title>
+  <meta name="description" content="What Aidai Seidahmatova is making next.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="upcoming">
+
+  <!-- Top bar: always visible, so it's clear where you are and where you can go.
+       On phones the links fold into the Menu button. Text marked data-site comes from SITE in script.js -->
+  <header class="topbar">
+    <a href="index.html" class="mark" data-site="name">Aidai</a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="work.html" data-page="work">Work</a>
+      <a href="upcoming.html" data-page="upcoming">Upcoming</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+    <a class="topbar__cta" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__dot" aria-hidden="true"></span>
+    </button>
+  </header>
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="backdrop__art" aria-hidden="true"></div>
+    <nav class="backdrop__nav" aria-label="Site">
+      <ol>
+        <li><a href="index.html" data-page="home"><span>01</span>Home</a></li>
+        <li><a href="work.html" data-page="work"><span>02</span>Work</a></li>
+        <li><a href="upcoming.html" data-page="upcoming"><span>03</span>Upcoming</a></li>
+        <li><a href="about.html" data-page="about"><span>04</span>About</a></li>
+      </ol>
+      <!-- The business side sits apart from the art pages -->
+      <a class="backdrop__connect" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span> <span aria-hidden="true">→</span></a>
+    </nav>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
+  </div>
+
+  <main id="top">
+
+    <!-- Upcoming: what she's making next. Built from UPCOMING in script.js -->
+    <header class="page-head" data-watermark="Soon">
+      <p class="eyebrow">Upcoming</p>
+      <h1 class="page-head__title">What's <em>next</em></h1>
+      <p class="page-head__intro">What <span data-site="name">Aidai</span> is making next, and where it's heading.</p>
+    </header>
+
+    <section class="upcoming">
+      <ol class="up-list" id="upcoming-list"></ol>
+      <div class="follow reveal">
+        <p class="follow__text">Follow along as these come together.</p>
+        <ul class="contact__social" id="social"></ul>
+      </div>
+    </section>
+
+    <a class="next" href="work.html">
+      <span class="eyebrow">Meanwhile</span>
+      <span class="next__title">See the finished work <span class="next__arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <footer class="footer">
+      <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
+      <nav class="footer__links" aria-label="More">
+        <a href="upcoming.html">Upcoming</a>
+        <a href="connect.html">Work with <span data-site="name">Aidai</span></a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
