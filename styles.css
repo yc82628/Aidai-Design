@@ -116,7 +116,7 @@ p { text-wrap: pretty; }
   color: var(--ink);
   transition: background .4s, color .4s, border-color .4s;
 }
-.mark { margin-right: auto; font: 400 28px/1 var(--serif); text-decoration: none; }
+.mark { margin-right: auto; font: 400 clamp(32px, 2.8vw, 42px)/1 var(--serif); text-decoration: none; }
 .topbar__nav { display: flex; gap: clamp(18px, 2.4vw, 34px); }
 .topbar__nav a,
 .topbar__cta { font-size: 15px; font-weight: 500; text-decoration: none; }
@@ -297,7 +297,7 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
   margin-inline: auto;
   padding: 0 var(--gutter) clamp(32px, 5vw, 64px);
 }
-.cover__artist { margin: 0; font-size: 15px; font-weight: 500; color: rgba(246, 243, 238, .8); }
+.cover__artist { margin: 0 0 4px; font: 400 clamp(22px, 2vw, 30px)/1.1 var(--serif); color: rgba(246, 243, 238, .9); }
 .cover__title { font-size: clamp(72px, 13vw, 210px); line-height: .88; letter-spacing: -.02em; }
 .cover__kind { margin: 8px 0 16px; font-size: clamp(16px, 1.3vw, 19px); color: rgba(246, 243, 238, .8); }
 .cover__actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -610,7 +610,8 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
   font-size: 14px;
   color: var(--muted);
 }
-.footer__links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.footer__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .footer__links a { text-decoration: none; }
 .footer__links a:hover { color: var(--ink); }
 
@@ -652,8 +653,27 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 }
 .contact__email:hover { background-size: 100% .08em; }
 .contact__social { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.contact__social a { text-decoration: none; color: var(--muted); }
-.contact__social a:hover { color: var(--ink); }
+
+/* Social icons (Instagram, LinkedIn): ink-coloured, ember orange on hover. Built from SITE.links in script.js */
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .25s, transform .3s var(--ease);
+}
+.social a:hover,
+.social a:focus-visible { color: var(--accent); transform: translateY(-2px); }
+.social svg { width: 34px; height: 34px; flex: none; }
+.social .icon-cut { fill: var(--paper); }   /* the letters knocked out of the LinkedIn circle */
+.contact__social.social { gap: 14px 32px; }
+.social--small { gap: 12px; }
+.social--small svg { width: 22px; height: 22px; }
+.social--small a { color: var(--muted); }
 
 .about-connect {
   display: flex;

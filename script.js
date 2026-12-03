@@ -19,7 +19,9 @@ const SITE = {
   location: "City, Country",           // placeholder
   email: "hello@example.com",          // placeholder
   toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
-  links: [["Vimeo", "#"], ["ArtStation", "#"], ["Instagram", "#"], ["LinkedIn", "#"]],   // placeholders
+  // Social profiles, shown as icons in the footer, on Upcoming and on Work with.
+  // Placeholders: swap in her profile links, e.g. "https://www.instagram.com/handle/".
+  links: [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/"]],
   cover: "calla-lily",                 // the piece that fills the home page (a slug from PROJECTS) and whose journey follows
   availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };
@@ -808,8 +810,30 @@ if (projectsEl) {
 document.getElementById("portrait")?.setAttribute("src", portraitArt);
 const toolkitEl = document.getElementById("toolkit");
 if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).join("");
+// ---------- Social icons ----------
+// Drawn in currentColor so they take the site's colours (ink, ember orange on hover).
+// Add an icon here to offer another network in SITE.links.
+const ICONS = {
+  Instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>`,
+  LinkedIn: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><g class="icon-cut"><circle cx="8.1" cy="7.3" r="1.45"/><rect x="6.85" y="9.6" width="2.5" height="7.6" rx=".3"/><path d="M10.95 9.6h2.4v1.05c.5-.78 1.4-1.25 2.55-1.25 1.95 0 3.05 1.3 3.05 3.6v4.2h-2.5v-3.85c0-1.1-.45-1.75-1.4-1.75-1 0-1.6.68-1.6 1.75v3.85h-2.5z"/></g></svg>`,
+};
+// Opens her profile in a new tab. withLabel shows the network's name beside the icon.
+const socialHTML = (withLabel) => SITE.links.map(([label, href]) => `
+  <li><a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${SITE.name} on ${label}" title="${label}">${ICONS[label] || ""}${withLabel ? `<span>${label}</span>` : ""}</a></li>`).join("");
+
 const socialEl = document.getElementById("social");
-if (socialEl) socialEl.innerHTML = SITE.links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join("");
+if (socialEl) {
+  socialEl.classList.add("social");
+  socialEl.innerHTML = socialHTML(true);
+}
+// Small icons at the end of every page's footer
+document.querySelectorAll(".footer__links").forEach((nav) => {
+  const end = document.createElement("div");
+  end.className = "footer__end";
+  nav.replaceWith(end);
+  end.append(nav);
+  end.insertAdjacentHTML("beforeend", `<ul class="social social--small" aria-label="Social">${socialHTML(false)}</ul>`);
+});
 
 // ---------- Upcoming ----------
 // What she's making next. Placeholders until Aidai fills them in.
