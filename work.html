@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Work — Aidai</title>
-  <meta name="description" content="Projects and gallery from Aidai, 3D animator.">
+  <title>Work — Aidai Seidahmatova</title>
+  <meta name="description" content="3D animation, still renders, motion graphics and 2D art by Aidai Seidahmatova.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="work">
 
-  <!-- Corner marks and backdrop menu: the same on every page -->
-  <a href="index.html" class="mark" aria-label="Aidai, home">Aidai</a>
+  <!-- Corner marks and menu: the same on every page. Text marked data-site comes from SITE in script.js -->
+  <a href="index.html" class="mark" data-site="name">Aidai</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
     <span class="menu-toggle__label">Menu</span>
     <span class="menu-toggle__dot" aria-hidden="true"></span>
@@ -28,34 +28,29 @@
         <li><a href="about.html#contact" data-page="contact"><span>04</span>Contact</a></li>
       </ol>
     </nav>
-    <p class="backdrop__foot">3D animation · Motion graphics · 2D art</p>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
   </div>
 
   <main id="top">
 
-    <!-- Divider page with the project index; projects below are built from PROJECTS in script.js -->
-    <section class="panel index">
-      <div class="labels">
-        <span>( Projects / Gallery )</span>
-        <span id="work-count"></span>
-      </div>
-      <h1 class="giant giant--two">Selected<br>Work</h1>
-      <ol class="index__list" id="index-list"></ol>
-    </section>
+    <!-- A short heading, then straight into the work. Chapters and projects are built from script.js -->
+    <header class="page-head">
+      <h1 class="page-head__title">Work</h1>
+      <p class="page-head__intro" id="work-count"></p>
+      <nav class="pills" id="chapter-nav" aria-label="Chapters"></nav>
+    </header>
 
     <div id="projects"></div>
 
     <!-- Next page, so the visit never dead-ends -->
-    <a class="panel next" href="about.html">
-      <span class="labels"><span>( Next )</span><span>Who made all this</span></span>
-      <span class="next__title">About <span aria-hidden="true">→</span></span>
+    <a class="next" href="about.html">
+      <span class="eyebrow">Next</span>
+      <span class="next__title">About <span data-site="name">Aidai</span> <span class="next__arrow" aria-hidden="true">→</span></span>
     </a>
 
-    <footer class="panel footer-panel">
-      <div class="footer">
-        <span>© <span class="js-year"></span> Aidai</span>
-        <span>All work © the artist and respective studios</span>
-      </div>
+    <footer class="footer">
+      <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
+      <span>All work © the artist</span>
     </footer>
 
   </main>

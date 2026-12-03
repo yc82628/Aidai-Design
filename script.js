@@ -3,6 +3,33 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const canHover = window.matchMedia("(hover: hover)").matches;
 const page = document.body.dataset.page;
 
+// =========================================================================
+// SITE: the artist's details. Change these (and the colours and fonts at the
+// top of styles.css) to make this site for someone else. Any element marked
+// data-site="key" in the HTML shows SITE[key].
+// =========================================================================
+const SITE = {
+  name: "Aidai",                       // short name: corner mark, links
+  fullName: "Aidai Seidahmatova",
+  role: "3D artist & animator",
+  intro: "Modelling, look development and animation in Maya, with motion graphics and illustration alongside.",
+  summary: "Aidai is a 3D artist and animator working across modelling, look development, motion graphics and illustration.",
+  bio: "I'm a 3D artist and animator. I model and light in Maya and ZBrush, make short animations, composite in After Effects, and draw whenever I can.",
+  disciplines: "3D animation · Motion graphics · 2D art",
+  location: "City, Country",           // placeholder
+  email: "hello@example.com",          // placeholder
+  toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
+  links: [["Vimeo", "#"], ["ArtStation", "#"], ["Instagram", "#"], ["LinkedIn", "#"]],   // placeholders
+};
+
+document.querySelectorAll("[data-site]").forEach((el) => {
+  const value = SITE[el.dataset.site];
+  if (typeof value === "string") el.textContent = value;
+});
+document.querySelectorAll(".js-email").forEach((a) => { a.href = `mailto:${SITE.email}`; });
+document.querySelector(".mark")?.setAttribute("aria-label", `${SITE.name}, home`);
+
+
 // ---------- Placeholder art ----------
 // Only the About portrait is still a placeholder.
 const svgURI = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -263,11 +290,11 @@ function fitCanvas(canvas) {
 }
 
 // "cover" fills the frame (cropping); "contain" shows the whole image on the stage colour
-function drawFit(ctx, img, w, h, fit = "cover") {
+function drawFit(ctx, img, w, h, fit = "cover", bg = "#141413") {
   const k = (fit === "contain" ? Math.min : Math.max)(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * k, dh = img.naturalHeight * k;
   if (fit === "contain") {
-    ctx.fillStyle = "#151517";
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
   }
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
@@ -338,7 +365,8 @@ function emberReveal(stage, srcs, { autoplay = 0, fit = "cover", onChange = null
     }
   }
 
-  const paint = (img) => drawFit(ctx, img, size.w, size.h, fit);
+  const bg = getComputedStyle(stage).backgroundColor;
+  const paint = (img) => drawFit(ctx, img, size.w, size.h, fit, bg);
   const updateCount = () => {
     if (count) count.textContent = `${current + 1} / ${imgs.length || srcs.length}`;
     onChange?.(current);
@@ -524,39 +552,48 @@ function playOnHover(tiles) {
 // ---------- Home ----------
 const reelEmber = document.getElementById("reel-ember");
 if (reelEmber) {
-  // Burns through the featured projects' posters on its own every few seconds
-  emberReveal(reelEmber, PROJECTS.filter((p) => p.featured).map((p) => p.poster), { autoplay: 4500 });
+  // The hero burns through the featured projects; the corner says which one is showing and links to it
+  const featured = PROJECTS.filter((p) => p.featured);
+  const now = document.getElementById("hero-now");
+  emberReveal(reelEmber, featured.map((p) => p.poster), {
+    autoplay: 4500,
+    onChange: (i) => {
+      const p = featured[i];
+      now.href = `work.html#${p.slug}`;
+      now.querySelector(".hero__now-count").textContent = `${i + 1} / ${featured.length} · ${p.tag}`;
+      now.querySelector(".hero__now-title").textContent = `${p.title} →`;
+    },
+  });
   const reelPlay = document.getElementById("reel-play");
   reelPlay.addEventListener("click", () => {
     openViewer([REEL ? { ...REEL, caption: "Showreel" } : { type: "video", src: null, caption: "Showreel" }], 0, reelPlay);
   });
 }
 
-const snippets = document.getElementById("snippets");
-if (snippets) {
-  PROJECTS.filter((p) => p.featured).forEach((p, i) => {
-    const tile = document.createElement("a");
-    tile.className = "snip reveal";
-    tile.href = `work.html#${p.slug}`;
-    tile.style.transitionDelay = `${(i % 4) * 80}ms`;
-    tile.innerHTML = `
-      <span class="snip__media">
-        <img src="${p.poster}" alt="" loading="lazy">
-        ${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ""}
-        ${p.loop ? `<span class="tag snip__badge">Video</span>` : ""}
-      </span>
-      <span class="snip__meta"><span>${p.title}</span><span>${p.tag}</span></span>`;
-    snippets.appendChild(tile);
+const tilesEl = document.getElementById("tiles");
+if (tilesEl) {
+  // Every 3D project, then one tile each for the motion graphics and the 2D art
+  const tiles = [
+    ...PROJECTS.map((p) => ({ href: `work.html#${p.slug}`, title: p.title, kind: p.tag, img: p.poster, loop: p.loop })),
+    { href: "work.html#motion", title: "Motion graphics", kind: `${MOTION.length} short pieces`, img: MOTION[0].poster, loop: MOTION[0].loop },
+    { href: "work.html#art", title: "2D art & animation", kind: `${ART.length} drawings`, img: ART[1].full },
+  ];
+  tiles.forEach((t, i) => {
+    tilesEl.insertAdjacentHTML("beforeend", `
+      <a class="tile reveal" href="${t.href}" style="transition-delay:${(i % 2) * 90}ms">
+        <span class="tile__media">
+          <img src="${t.img}" alt="" loading="lazy">
+          ${t.loop ? `<video muted loop playsinline preload="none" data-src="${t.loop}"></video><span class="tag tile__badge">Video</span>` : ""}
+        </span>
+        <span class="tile__meta"><span class="tile__title">${t.title}</span><span class="tile__kind">${t.kind}</span></span>
+      </a>`);
   });
-  playOnHover(snippets.querySelectorAll(".snip"));
-
-  document.getElementById("work-door-desc").textContent =
-    `${PROJECTS.length + MOTION.length} projects and ${ART.length} drawings: 3D animation, stills, motion graphics and 2D art.`;
+  playOnHover(tilesEl.querySelectorAll(".tile"));
 }
 
 // ---------- Work ----------
-// Four chapters, following the old site's sections. Each kind of work gets its own layout:
-//   3D Animation and 3D Stills: a spread per project (story, video, stills)
+// Four chapters, following the old site's sections. The work comes first in every project:
+//   3D Animation and 3D Stills: title, then the video or stills, then the story and facts
 //   Motion Graphics: cards that play in the viewer
 //   2D Art & Animation: a filterable wall
 const CHAPTERS = [
@@ -566,87 +603,72 @@ const CHAPTERS = [
   { id: "art", title: "2D Art & Animation", desc: "Illustration, character design, life studies and storyboards." },
 ];
 
-const indexList = document.getElementById("index-list");
 const projectsEl = document.getElementById("projects");
 if (projectsEl) {
   const pad = (n) => String(n).padStart(2, "0");
-  const total = PROJECTS.length + MOTION.length;
-  document.getElementById("work-count").textContent = `${pad(total)} projects · ${ART.length} drawings`;
   const embers = {};
-  let n = 0;
+  const countOf = (c) => (c.id === "motion" ? MOTION.length : c.id === "art" ? ART.length : PROJECTS.filter((p) => p.chapter === c.id).length);
+  document.getElementById("work-count").textContent =
+    `${PROJECTS.length + MOTION.length} projects and ${ART.length} drawings, from 3D animation to illustration.`;
+  document.getElementById("chapter-nav").innerHTML = CHAPTERS
+    .map((c) => `<a class="pill" href="#${c.id}">${c.title} <span>${countOf(c)}</span></a>`).join("");
 
   const factsHTML = (p) => `<dl class="facts">${[["Software", p.tools.join(", ")], ...p.facts]
     .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 
-  function chapterHTML(c, i, count) {
-    return `
-      <section class="panel chapter" id="${c.id}">
-        <div class="labels"><span>( Chapter ${pad(i + 1)} )</span><span>${count}</span></div>
-        <div class="chapter__body reveal">
-          <span class="chapter__num" aria-hidden="true">${pad(i + 1)}</span>
-          <div>
-            <h2 class="chapter__title">${c.title}</h2>
-            <p class="chapter__desc">${c.desc}</p>
-          </div>
-        </div>
-      </section>`;
-  }
+  const chapterHTML = (c, i) => `
+    <section class="chapter" id="${c.id}">
+      <h2 class="chapter__title"><em aria-hidden="true">${pad(i + 1)}</em>${c.title}</h2>
+      <p class="chapter__desc">${c.desc}</p>
+    </section>`;
+
+  const stillsHTML = (p, contain) => `
+    <div class="ember${contain ? " ember--contain" : ""}" tabindex="0" role="button" aria-label="${p.title} stills: show the next one">
+      <canvas aria-hidden="true"></canvas>
+      <span class="ember__hint" aria-hidden="true">${canHover ? "Hover to peek, click" : "Tap"} for the next still</span>
+      <span class="ember__count"></span>
+      <button class="ember__full" data-full="${p.slug}">View full size</button>
+    </div>
+    <div class="strip" role="group" aria-label="${p.title}: pick a still">
+      ${p.stills.map((s, k) => `<button data-still="${k}" aria-label="Still ${k + 1}"><img src="${s.thumb}" alt="" loading="lazy"></button>`).join("")}
+    </div>`;
 
   function projectHTML(p, num) {
     const film = Boolean(p.video);
     return `
-      <header class="panel project__cover">
-        <div class="labels"><span>${pad(num)} / ${pad(total)}</span><span>${p.tag}</span></div>
-        <div class="project__head">
-          <div class="reveal">
-            <h3 class="project__title">${p.title}</h3>
-            <p class="project__kind">( ${p.kind} )</p>
-          </div>
-          <div class="project__story reveal">
-            ${p.story.map((s) => `<p>${s}</p>`).join("")}
-            ${factsHTML(p)}
-          </div>
-        </div>
+      <header class="project__head">
+        <h3 class="project__title"><span aria-hidden="true">${pad(num)}</span>${p.title}</h3>
+        <p class="project__kind">${p.kind}</p>
       </header>
       ${film ? `
-      <div class="panel panel--dark project__stage project__stage--wide">
-        <div class="screen reveal">
-          <img class="screen__poster" src="${p.poster}" alt="${p.title}">
-          <video class="screen__video autoplay" src="${p.loop}" muted loop playsinline preload="metadata"></video>
-          <button class="screen__play" data-play="${p.slug}"><span aria-hidden="true"></span>Watch full screen</button>
-        </div>
-        <span class="stage__vertical" aria-hidden="true">( ${p.kind} )</span>
-      </div>` : ""}
-      <div class="project__stills${film ? "" : " project__stills--solo"}">
-        <div class="ember${film ? "" : " ember--contain"}" tabindex="0" role="button" aria-label="${p.title} stills: show the next one">
-          <canvas aria-hidden="true"></canvas>
-          <span class="ember__hint" aria-hidden="true">${canHover ? "Hover to peek, click" : "Tap"} to reveal the next still</span>
-          <span class="ember__count"></span>
-          <button class="ember__full" data-full="${p.slug}">View full size</button>
-        </div>
-        <div class="strip" role="group" aria-label="${p.title}: pick a still">
-          ${p.stills.map((s, k) => `<button data-still="${k}" aria-label="Still ${k + 1}"><img src="${s.thumb}" alt="" loading="lazy"></button>`).join("")}
-        </div>
+      <div class="screen reveal">
+        <img class="screen__poster" src="${p.poster}" alt="${p.title}">
+        <video class="screen__video autoplay" src="${p.loop}" muted loop playsinline preload="metadata"></video>
+        <button class="btn btn--light screen__play" data-play="${p.slug}"><span class="btn__play" aria-hidden="true"></span>Watch full screen</button>
+      </div>` : `<div class="reveal">${stillsHTML(p, true)}</div>`}
+      <div class="project__body${film ? " project__body--film" : ""}">
+        ${film
+          ? `<div><div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}</div>
+             <div class="stills">${stillsHTML(p, false)}</div>`
+          : `<div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}`}
       </div>`;
   }
 
-  function motionHTML(m, k) {
-    return `
-      <article class="clip reveal" id="${m.slug}">
-        <button class="clip__media" data-clip="${k}" aria-label="Play ${m.title}">
-          <img src="${m.poster}" alt="" loading="lazy">
-          ${m.loop ? `<video muted loop playsinline preload="none" data-src="${m.loop}"></video>` : ""}
-          <span class="screen__play" aria-hidden="true"><span></span>Play</span>
-        </button>
-        <div class="labels clip__labels"><span>${pad(++n)} — ${m.label}</span><span>${m.tools.join(" · ")}</span></div>
-        <h3 class="clip__title">${m.title}</h3>
-        ${m.story.map((s) => `<p>${s}</p>`).join("")}
-      </article>`;
-  }
+  const motionHTML = (m, k) => `
+    <article class="clip reveal" id="${m.slug}">
+      <button class="clip__media" data-clip="${k}" aria-label="Play ${m.title}">
+        <img src="${m.poster}" alt="" loading="lazy">
+        ${m.loop ? `<video muted loop playsinline preload="none" data-src="${m.loop}"></video>` : ""}
+        <span class="btn btn--light" aria-hidden="true"><span class="btn__play"></span>Play</span>
+      </button>
+      <h3 class="clip__title">${m.title}</h3>
+      <div class="clip__meta"><span>${m.label}</span><span>${m.tools.join(" · ")}</span></div>
+      ${m.story.map((s) => `<p>${s}</p>`).join("")}
+    </article>`;
 
   const tags = ["All", ...["Illustration", "Characters", "Studies", "Storyboards", "Animation"].filter((t) => ART.some((a) => a.tag === t))];
   const artHTML = `
-    <section class="panel art">
+    <section class="art">
       <div class="art__filters" role="group" aria-label="Filter the drawings">
         ${tags.map((t) => `<button class="chip" data-filter="${t}" aria-pressed="${t === "All"}">${t}</button>`).join("")}
       </div>
@@ -655,23 +677,16 @@ if (projectsEl) {
       </div>
     </section>`;
 
+  let n = 0;
   CHAPTERS.forEach((c, i) => {
-    const items = c.id === "motion" ? MOTION : c.id === "art" ? ART : PROJECTS.filter((p) => p.chapter === c.id);
-    const count = c.id === "art" ? `${ART.length} pieces` : `${items.length} projects`;
-    projectsEl.insertAdjacentHTML("beforeend", chapterHTML(c, i, count));
-    indexList.insertAdjacentHTML("beforeend", `<li class="index__chapter"><a href="#${c.id}">${pad(i + 1)} · ${c.title}</a></li>`);
-
+    projectsEl.insertAdjacentHTML("beforeend", chapterHTML(c, i));
     if (c.id === "art") {
       projectsEl.insertAdjacentHTML("beforeend", artHTML);
-      indexList.insertAdjacentHTML("beforeend", `<li><a href="#art"><span>—</span><span>Illustration, characters, studies</span><span>${ART.length} pieces</span></a></li>`);
     } else if (c.id === "motion") {
-      projectsEl.insertAdjacentHTML("beforeend", `<section class="panel motion"><div class="motion__grid">${MOTION.map(motionHTML).join("")}</div></section>`);
-      MOTION.forEach((m, k) => indexList.insertAdjacentHTML("beforeend",
-        `<li><a href="#${m.slug}"><span>${pad(n - MOTION.length + k + 1)}</span><span>${m.title}</span><span>${m.tools.join(", ")}</span></a></li>`));
+      projectsEl.insertAdjacentHTML("beforeend", `<section class="motion">${MOTION.map(motionHTML).join("")}</section>`);
     } else {
-      items.forEach((p) => {
+      PROJECTS.filter((p) => p.chapter === c.id).forEach((p) => {
         n += 1;
-        indexList.insertAdjacentHTML("beforeend", `<li><a href="#${p.slug}"><span>${pad(n)}</span><span>${p.title}</span><span>${p.tag}</span></a></li>`);
         const article = document.createElement("article");
         article.className = "project";
         article.id = p.slug;
@@ -735,6 +750,10 @@ if (projectsEl) {
 
 // ---------- About ----------
 document.getElementById("portrait")?.setAttribute("src", portraitArt);
+const toolkitEl = document.getElementById("toolkit");
+if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).join("");
+const socialEl = document.getElementById("social");
+if (socialEl) socialEl.innerHTML = SITE.links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join("");
 
 // ---------- Inline loops (showreel and project stages) ----------
 // Play while on screen, pause when off, so phones don't run every video at once
@@ -798,7 +817,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- Scroll reveal ----------
-document.querySelectorAll(".cover__body, .labels, .screen, .door, .index__list, .about__head, .about__portrait, .about__bio, .about__cols, .contact__email, .next__title")
+document.querySelectorAll(".section__head, .chapter, .project__head, .project__body, .contact > *, .next__title")
   .forEach((el) => el.classList.add("reveal"));
 
 const revealer = new IntersectionObserver((entries) => {

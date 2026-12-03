@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About — Aidai</title>
-  <meta name="description" content="About Aidai, 3D animator: experience, toolkit and contact.">
+  <title>About — Aidai Seidahmatova</title>
+  <meta name="description" content="About Aidai Seidahmatova, 3D artist and animator: experience, toolkit and contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="about">
 
-  <!-- Corner marks and backdrop menu: the same on every page -->
-  <a href="index.html" class="mark" aria-label="Aidai, home">Aidai</a>
+  <!-- Corner marks and menu: the same on every page. Text marked data-site comes from SITE in script.js -->
+  <a href="index.html" class="mark" data-site="name">Aidai</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
     <span class="menu-toggle__label">Menu</span>
     <span class="menu-toggle__dot" aria-hidden="true"></span>
@@ -28,73 +28,59 @@
         <li><a href="about.html#contact" data-page="contact"><span>04</span>Contact</a></li>
       </ol>
     </nav>
-    <p class="backdrop__foot">3D animation · Motion graphics · 2D art</p>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
   </div>
 
   <main id="top">
 
-    <section class="panel panel--dark about">
-      <div class="about__head">
-        <p class="labels about__labels"><span>( About )</span></p>
-        <h1 class="big">About<br><span>Aidai</span></h1>
-        <ul class="about__contact">
-          <li>City, Country</li>
-          <li>Available for freelance</li>
-        </ul>
+    <!-- Placeholder: experience, education and the portrait still need Aidai's real details -->
+    <section class="about">
+      <div class="about__intro reveal">
+        <p class="eyebrow">About</p>
+        <h1 class="about__name" data-site="fullName">Aidai Seidahmatova</h1>
+        <p class="about__role"><span data-site="role">3D artist &amp; animator</span> · <span data-site="location">City, Country</span></p>
+        <p class="about__bio" data-site="bio">I'm a 3D artist and animator. I model and light in Maya and ZBrush, make short animations, composite in After Effects, and draw whenever I can.</p>
       </div>
-      <figure class="about__portrait">
+      <figure class="about__portrait reveal">
         <img id="portrait" alt="Portrait of Aidai (placeholder)">
       </figure>
-      <p class="about__bio">Placeholder bio. A few lines on what Aidai animates, the feeling they chase in a shot, and the kind of team they want to work with next.</p>
-      <div class="about__cols">
+      <div class="about__cols reveal">
         <div>
           <h2>Experience</h2>
           <ul>
-            <li><span>Studio One</span><span>Animator · 2025—</span></li>
-            <li><span>Studio Two</span><span>Junior animator · 2024</span></li>
-            <li><span>Freelance</span><span>2023—</span></li>
+            <li><span>Placeholder studio</span><span>Role · Year</span></li>
+            <li><span>Freelance</span><span>Year —</span></li>
           </ul>
         </div>
         <div>
           <h2>Education</h2>
           <ul>
-            <li><span>School of Animation</span><span>BA · 2023</span></li>
+            <li><span>Placeholder school</span><span>Course · Year</span></li>
           </ul>
         </div>
         <div>
           <h2>Toolkit</h2>
-          <ul class="about__tools">
-            <li>Maya</li><li>Blender</li><li>Houdini</li><li>Unreal</li><li>After Effects</li><li>Nuke</li>
-          </ul>
+          <ul class="about__tools" id="toolkit"></ul>
         </div>
       </div>
     </section>
 
-    <section class="panel contact" id="contact">
-      <div class="labels">
-        <span>( Contact )</span>
-        <span>Let's make something move</span>
-      </div>
-      <a class="contact__email" href="mailto:hello@example.com">hello@example.com</a>
-      <ul class="contact__social">
-        <li><a href="#">Vimeo</a></li>
-        <li><a href="#">ArtStation</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">LinkedIn</a></li>
-      </ul>
+    <section class="contact" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2 class="contact__title">Let's work together</h2>
+      <a class="contact__email js-email" href="mailto:hello@example.com" data-site="email">hello@example.com</a>
+      <ul class="contact__social" id="social"></ul>
     </section>
 
     <!-- Next page, so the visit never dead-ends -->
-    <a class="panel panel--dark next" href="work.html">
-      <span class="labels"><span>( Next )</span><span>Projects / Gallery</span></span>
-      <span class="next__title">See the work <span aria-hidden="true">→</span></span>
+    <a class="next" href="work.html">
+      <span class="eyebrow">Next</span>
+      <span class="next__title">See the work <span class="next__arrow" aria-hidden="true">→</span></span>
     </a>
 
-    <footer class="panel footer-panel">
-      <div class="footer">
-        <span>© <span class="js-year"></span> Aidai</span>
-        <span>All work © the artist and respective studios</span>
-      </div>
+    <footer class="footer">
+      <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
+      <span>All work © the artist</span>
     </footer>
 
   </main>

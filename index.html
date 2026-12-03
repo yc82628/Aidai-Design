@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aidai — 3D Animation</title>
-  <meta name="description" content="Showreel and portfolio of Aidai, 3D animator.">
+  <title>Aidai Seidahmatova — 3D artist &amp; animator</title>
+  <meta name="description" content="Portfolio of Aidai Seidahmatova: 3D animation, still renders, motion graphics and 2D art.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
 
-  <!-- Corner marks and backdrop menu: the same on every page -->
-  <a href="index.html" class="mark" aria-label="Aidai, home">Aidai</a>
+  <!-- Corner marks and menu: the same on every page. Text marked data-site comes from SITE in script.js -->
+  <a href="index.html" class="mark" data-site="name">Aidai</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
     <span class="menu-toggle__label">Menu</span>
     <span class="menu-toggle__dot" aria-hidden="true"></span>
@@ -28,77 +28,51 @@
         <li><a href="about.html#contact" data-page="contact"><span>04</span>Contact</a></li>
       </ol>
     </nav>
-    <p class="backdrop__foot">3D animation · Motion graphics · 2D art</p>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
   </div>
 
   <main id="top">
 
-    <!-- Cover: like the first page of a printed portfolio -->
-    <section class="panel cover">
-      <div class="labels">
-        <span>3D Animator</span>
-        <span>2023 — 2026</span>
-      </div>
-      <div class="orbits" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="cover__body">
-        <p class="cover__name">Aidai <span>( Animation / Motion )</span></p>
-        <h1 class="giant">Portfolio</h1>
-      </div>
-    </section>
-
-    <!-- Showreel: the panel burns from one featured project's image to the next (Ember Reveal);
-         "Play with sound" opens the reel (set REEL in script.js) in the viewer -->
-    <section class="panel panel--dark showreel" id="showreel">
-      <div class="labels">
-        <span>( Showreel )</span>
-        <span class="js-year"></span>
-      </div>
-      <div class="screen">
+    <!-- Hero: the work fills the first screen. It burns from one featured project to the next (Ember Reveal) -->
+    <section class="hero">
+      <div class="hero__stage">
         <div class="ember" id="reel-ember" tabindex="0" role="button" aria-label="Featured work: show the next image">
           <canvas aria-hidden="true"></canvas>
-          <span class="ember__count"></span>
         </div>
-        <button class="screen__play" id="reel-play"><span aria-hidden="true"></span>Play with sound</button>
+        <a class="hero__now" id="hero-now" href="work.html"><span class="hero__now-count"></span><span class="hero__now-title"></span></a>
+      </div>
+      <div class="hero__caption">
+        <p class="eyebrow" data-site="role">3D artist &amp; animator</p>
+        <h1 class="hero__name" data-site="fullName">Aidai Seidahmatova</h1>
+        <p class="hero__intro" data-site="intro">Modelling, look development and animation in Maya, with motion graphics and illustration alongside.</p>
+        <div class="hero__actions">
+          <button class="btn btn--light" id="reel-play"><span class="btn__play" aria-hidden="true"></span>Watch showreel</button>
+          <a class="btn btn--line" href="work.html">See all work</a>
+        </div>
       </div>
     </section>
 
-    <!-- Snippets: a taste of recent projects; each one opens that project on the Work page.
-         Built from the PROJECTS marked `featured` in script.js -->
-    <section class="panel snippets">
-      <div class="labels">
-        <span>( Snippets )</span>
-        <span>From recent projects</span>
+    <!-- Selected work: big tiles, each opening that project on the Work page. Built from PROJECTS in script.js -->
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">Selected work</h2>
+        <a class="link-arrow" href="work.html">All work <span aria-hidden="true">→</span></a>
       </div>
-      <div class="snippets__grid" id="snippets"></div>
+      <div class="tiles" id="tiles"></div>
     </section>
 
-    <!-- Where to start: two clear doors for first-time visitors -->
-    <section class="panel start">
-      <div class="labels">
-        <span>( Where to start )</span>
-        <span>Two pages, everything in them</span>
-      </div>
-      <div class="doors">
-        <a class="door door--dark" href="work.html">
-          <span class="door__label">( Projects / Gallery )</span>
-          <span class="door__title">Work</span>
-          <span class="door__desc" id="work-door-desc">Every project with its shots, breakdown and stills.</span>
-          <span class="door__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="door" href="about.html">
-          <span class="door__label">( About )</span>
-          <span class="door__title">About</span>
-          <span class="door__desc">Who Aidai is, where they've worked, the tools they use, and how to get in touch.</span>
-          <span class="door__arrow" aria-hidden="true">→</span>
-        </a>
+    <!-- A short hello, then the way to get in touch -->
+    <section class="section teaser">
+      <p class="teaser__text reveal" data-site="summary">Aidai is a 3D artist and animator working across modelling, look development, motion graphics and illustration.</p>
+      <div class="teaser__links reveal">
+        <a class="link-arrow" href="about.html">More about Aidai <span aria-hidden="true">→</span></a>
+        <a class="link-arrow js-email" href="mailto:hello@example.com" data-site="email">hello@example.com</a>
       </div>
     </section>
 
-    <footer class="panel footer-panel">
-      <div class="footer">
-        <span>© <span class="js-year"></span> Aidai</span>
-        <a href="about.html#contact">hello@example.com</a>
-      </div>
+    <footer class="footer">
+      <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
+      <span>All work © the artist</span>
     </footer>
 
   </main>
