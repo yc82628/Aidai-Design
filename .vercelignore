@@ -1,0 +1,6 @@
+# Not part of the live site
+.claude/
+drafts/
+README.md
+.env*
+.vercel/
