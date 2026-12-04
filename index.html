@@ -60,6 +60,24 @@
       </div>
     </section>
 
+    <!-- The canvas: a wall of her best pieces to drag around (on phones, a strip to swipe).
+         Which pieces, and in what order, is CANVAS in script.js -->
+    <section class="canvas" id="canvas" aria-labelledby="canvas-title">
+      <header class="canvas__head reveal" data-watermark="Canvas">
+        <p class="eyebrow">Selected pieces</p>
+        <h2 class="canvas__title" id="canvas-title">3D, motion <em>&amp;</em> 2D</h2>
+        <p class="canvas__intro" id="canvas-intro"></p>
+      </header>
+      <div class="canvas__stage" id="canvas-stage">
+        <div class="canvas__board" id="canvas-board"></div>
+        <p class="canvas__hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to explore</p>
+      </div>
+      <div class="canvas__foot">
+        <span id="canvas-count"></span>
+        <a class="link-arrow" href="work.html">See all the work <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <!-- The journey: how the cover piece came together, step by step (its `journey` in PROJECTS) -->
     <section class="journey" id="journey">
       <header class="journey__head reveal" data-watermark="Journey">
@@ -70,18 +88,10 @@
       <ol class="journey__steps" id="journey-steps"></ol>
     </section>
 
-    <!-- More work: big tiles, each opening that project on the Work page -->
-    <section class="section">
-      <div class="section__head">
-        <h2 class="section__title">More work</h2>
-        <a class="link-arrow" href="work.html">All work <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="tiles" id="tiles"></div>
-    </section>
-
-    <a class="next" href="work.html">
-      <span class="eyebrow">Next</span>
-      <span class="next__title">See all the work <span class="next__arrow" aria-hidden="true">→</span></span>
+    <!-- One invitation to get in touch -->
+    <a class="next" href="connect.html">
+      <span class="eyebrow">Like what you see?</span>
+      <span class="next__title">Work with <span data-site="name">Aidai</span> <span class="next__arrow" aria-hidden="true">→</span></span>
     </a>
 
     <footer class="footer">

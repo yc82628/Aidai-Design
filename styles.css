@@ -304,8 +304,6 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 
 /* ---------- Home: the journey (how the cover piece came together) ---------- */
 .journey { max-width: var(--max); margin-inline: auto; padding: clamp(80px, 11vw, 168px) var(--gutter) clamp(48px, 6vw, 88px); }
-/* Land right where the cover ends: cancels the page's top-bar allowance (scroll-padding-top), since the journey has its own space above the heading */
-.journey { scroll-margin-top: -72px; }
 .journey__head { display: grid; justify-items: center; gap: 14px; margin-bottom: clamp(56px, 8vw, 120px); text-align: center; }
 .journey__title { font-size: clamp(44px, 6.4vw, 100px); }
 .journey__intro { margin: 0; max-width: 52ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19px); }
@@ -348,39 +346,156 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 .journey__title em,
 .page-head__title em { color: var(--accent); }
 
-/* ---------- Home: selected work tiles ---------- */
-.tiles {
+/* ---------- Home: the canvas (a wall of her best pieces) ---------- */
+.canvas { padding-block: clamp(80px, 11vw, 160px) clamp(16px, 3vw, 40px); }
+.canvas__head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px);
+  justify-items: center;
+  gap: 14px;
+  max-width: var(--max);
+  margin: 0 auto clamp(32px, 4vw, 56px);
+  padding-inline: var(--gutter);
+  text-align: center;
 }
-.tile { display: grid; gap: 14px; text-decoration: none; }
-.tile--wide { grid-column: 1 / -1; }
-.tile--wide .tile__media { aspect-ratio: 21 / 9; }
-.tile__media {
+.canvas__title { font-size: clamp(44px, 6.4vw, 100px); }
+.canvas__title em { color: var(--accent); }
+.canvas__intro { margin: 0; max-width: 52ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19px); }
+.canvas__stage { position: relative; }
+.canvas__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  max-width: var(--max);
+  margin: clamp(16px, 2vw, 28px) auto 0;
+  padding-inline: var(--gutter);
+  color: var(--muted);
+  font-size: 15px;
+}
+.canvas__foot .link-arrow { color: var(--ink); }
+
+/* Phones and touch screens: a strip of pieces to swipe through */
+.canvas__board {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 4px var(--gutter) 8px;
+  scrollbar-width: none;
+}
+.canvas__board::-webkit-scrollbar { display: none; }
+.piece {
+  flex: none;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.piece__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  display: block;
+  height: clamp(260px, 62vw, 380px);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--frame);
 }
-.tile__media img,
-.tile__media video {
+.piece__media img,
+.piece__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.piece__media video { opacity: 0; transition: opacity .35s; }
+.piece.is-playing .piece__media video { opacity: 1; }
+.piece__badge { position: absolute; top: 10px; left: 10px; }
+.piece__cap { display: grid; gap: 2px; }
+.piece__title { font: 400 24px/1.1 var(--serif); }
+.piece__kind { font-size: 14px; color: var(--muted); }
+.canvas__hint { display: none; }
+
+/* With a mouse: a wall to drag around. script.js places each piece and moves the board */
+.canvas__stage.is-board {
+  height: clamp(520px, 80vh, 860px);
+  overflow: clip;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.canvas__stage.is-board::after {   /* edges fade into the page */
+  content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px 16px var(--paper);
+}
+.canvas__stage.is-dragging { cursor: grabbing; }
+.is-board .canvas__board {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: visible;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+  will-change: transform;
+}
+.is-board.is-ready .canvas__board { opacity: 1; }
+.is-board .piece { position: absolute; display: block; cursor: inherit; transition: transform .5s var(--ease); }
+.is-board .piece__media {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform .9s var(--ease), opacity .35s;
+  box-shadow: 0 22px 44px -26px rgba(20, 20, 19, .5);
+  transition: opacity .4s, box-shadow .5s var(--ease);
 }
-.tile__media video { opacity: 0; }
-.tile.is-playing .tile__media video { opacity: 1; }
-@media (hover: hover) { .tile:hover .tile__media img, .tile:hover .tile__media video { transform: scale(1.03); } }
-.tile__badge { position: absolute; top: 12px; left: 12px; }
-.tile__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.tile__title { font: 400 clamp(26px, 2.4vw, 36px)/1.1 var(--serif); }
-.tile:hover .tile__title { font-style: italic; }
-.tile__kind { color: var(--muted); font-size: 15px; text-align: right; }
+.is-board .piece__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 16px 14px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(rgba(10, 10, 9, 0), rgba(10, 10, 9, .78));
+  color: #f6f3ee;
+  opacity: 0;
+  transition: opacity .35s;
+  pointer-events: none;
+}
+.is-board .piece__kind { color: rgba(246, 243, 238, .8); }
+.is-board:not(.is-dragging) .piece:hover,
+.is-board .piece:focus-visible { z-index: 1; transform: scale(1.03); }
+.is-board:not(.is-dragging) .piece:hover .piece__cap,
+.is-board .piece:focus-visible .piece__cap { opacity: 1; }
+.is-board:not(.is-dragging) .piece:hover .piece__media { box-shadow: 0 30px 60px -28px rgba(20, 20, 19, .6); }
+/* The piece under the cursor stands out; the rest step back */
+.is-board:not(.is-dragging) .canvas__board:has(.piece:hover) .piece:not(:hover) .piece__media { opacity: .55; }
+.is-board .canvas__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 18px 9px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity .5s, transform .5s var(--ease);
+}
+.canvas__hint svg { width: 18px; height: 18px; }
+.is-board.was-dragged .canvas__hint { opacity: 0; transform: translate(-50%, 10px); }
 
 /* ---------- Page heads (Work, Upcoming, Work with) and chapter pills ---------- */
 .page-head {
@@ -834,8 +949,6 @@ body[data-page="connect"] .contact__social { justify-content: center; }   /* sta
   .step:nth-child(even) .step__media { order: 0; }
   .step--wide .step__media { order: 2; }
   .page-head { padding-top: calc(120px + env(safe-area-inset-top)); }
-  .tiles { grid-template-columns: 1fr; }
-  .tile--wide .tile__media { aspect-ratio: 16 / 10; }
   .chapter { grid-template-columns: 1fr; }
   .chapter__desc { justify-self: start; text-align: left; }
   .project__body { grid-template-columns: 1fr; }

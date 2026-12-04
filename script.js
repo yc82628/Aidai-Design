@@ -568,7 +568,7 @@ function playOnHover(tiles) {
 }
 
 // ---------- Home ----------
-// One piece fills the first screen (SITE.cover), then its journey, then the rest of the work.
+// One piece fills the first screen (SITE.cover), then the canvas of her best pieces, then the cover piece's journey.
 const coverEl = document.getElementById("cover");
 const coverPiece = PROJECTS.find((p) => p.slug === SITE.cover) || PROJECTS[0];
 if (coverEl) {
@@ -626,27 +626,212 @@ if (coverEl) {
   }
 }
 
-const tilesEl = document.getElementById("tiles");
-if (tilesEl) {
-  // Every 3D project, then one tile each for the motion graphics and the 2D art
-  const tiles = [
-    ...PROJECTS.filter((p) => p !== coverPiece).map((p) => ({ href: `work.html#${p.slug}`, title: p.title, kind: p.tag, img: p.poster, loop: p.loop })),
-    { href: "work.html#motion", title: "Motion graphics", kind: `${MOTION.length} short pieces`, img: MOTION[0].poster, loop: MOTION[0].loop },
-    { href: "work.html#art", title: "2D art & animation", kind: `${ART.length} drawings`, img: ART[1].full },
-  ];
-  tiles.forEach((t, i) => {
-    // With an odd number of tiles the first runs full width, so the grid ends without a gap
-    const wide = i === 0 && tiles.length % 2 === 1;
-    tilesEl.insertAdjacentHTML("beforeend", `
-      <a class="tile reveal${wide ? " tile--wide" : ""}" href="${t.href}" style="transition-delay:${(i % 2) * 90}ms">
-        <span class="tile__media">
-          <img src="${t.img}" alt="" loading="lazy">
-          ${t.loop ? `<video muted loop playsinline preload="none" data-src="${t.loop}"></video><span class="tag tile__badge">Video</span>` : ""}
-        </span>
-        <span class="tile__meta"><span class="tile__title">${t.title}</span><span class="tile__kind">${t.kind}</span></span>
-      </a>`);
+// ---------- Canvas (home page) ----------
+// A wall of her best pieces under the cover. With a mouse it's a board to drag around;
+// on phones and touch screens it's a strip to swipe. Clicking a piece opens it full size.
+// Each entry is one piece, in order:
+//   "rain-doll/2"            still 2 of a project
+//   "plough-fan"             a project's poster: its loop plays on hover, its film opens on click
+//   "art/04"                 a 2D piece (images/art/04.webp)
+//   "motion/after-effects"   a motion graphics piece from MOTION
+// Eight to twelve works best. Mix the disciplines so her range shows at a glance.
+const CANVAS = [
+  "rain-doll/2", "flora-for-you", "art/04", "japanese-mask/1",
+  "plough-fan", "art/07", "rooms/1", "motion/after-effects",
+  "japanese-mask/2", "art/17", "rain-doll/4", "art/08",
+];
+
+function canvasPiece(key) {
+  const [a, b] = key.split("/");
+  if (a === "art") {
+    const art = ART[Number(b) - 1];
+    return art && { title: art.tag, kind: "2D art", full: art.full, thumb: art.thumb };
+  }
+  if (a === "motion") {
+    const m = MOTION.find((x) => x.slug === b);
+    return m && {
+      title: m.title, kind: "Motion graphics", full: m.poster, thumb: m.poster, loop: m.loop,
+      play: m.video ? { type: "video", src: m.video } : m.youtube ? { type: "youtube", src: m.youtube } : null,
+    };
+  }
+  const p = PROJECTS.find((x) => x.slug === a);
+  const still = b && p?.stills[Number(b) - 1];
+  if (!p || (b && !still)) return null;
+  return still
+    ? { title: p.title, kind: p.tag, full: still.full, thumb: still.thumb }
+    : { title: p.title, kind: p.tag, full: p.poster, thumb: p.poster, loop: p.loop, play: p.video ? { type: "video", src: p.video } : null };
+}
+
+const canvasStage = document.getElementById("canvas-stage");
+if (canvasStage) {
+  const board = document.getElementById("canvas-board");
+  const pieces = CANVAS.map(canvasPiece).filter(Boolean);
+  // The viewer's arrows step through the whole wall
+  const viewerSet = pieces.map((p) => ({ ...(p.play || { type: "image", src: p.full }), caption: `${p.title} · ${p.kind}` }));
+  board.innerHTML = pieces.map((p, i) => `
+    <button class="piece" type="button" data-i="${i}" aria-label="${p.title}, ${p.kind}. View full size">
+      <span class="piece__media">
+        <img src="${p.thumb}" ${p.thumb !== p.full ? `srcset="${p.thumb} 320w, ${p.full} 1600w" sizes="(max-width: 760px) 80vw, 30vw"` : ""} alt="" draggable="false" loading="lazy">
+        ${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video><span class="tag piece__badge">Video</span>` : ""}
+      </span>
+      <span class="piece__cap"><span class="piece__title">${p.title}</span><span class="piece__kind">${p.kind}</span></span>
+    </button>`).join("");
+  const els = [...board.querySelectorAll(".piece")];
+  document.getElementById("canvas-count").textContent = `${pieces.length} selected pieces`;
+  playOnHover(els);
+
+  board.addEventListener("click", (e) => {
+    const el = e.target.closest(".piece");
+    if (!el || dragged) return;   // the end of a drag isn't a click
+    openViewer(viewerSet, Number(el.dataset.i), el);
   });
-  playOnHover(tilesEl.querySelectorAll(".tile"));
+
+  // Load the full images once the canvas is close
+  new IntersectionObserver(([entry], io) => {
+    if (!entry.isIntersecting) return;
+    board.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    io.disconnect();
+  }, { rootMargin: "800px 0px" }).observe(canvasStage);
+
+  // ----- The board: script places each piece in staggered columns, like pictures hung on a wall -----
+  const boardMode = window.matchMedia("(min-width: 761px) and (pointer: fine)");
+  let ratios = pieces.map(() => 4 / 3);
+  let view = { w: 0, h: 0 };    // the visible stage
+  let size = { w: 0, h: 0 };    // the whole board
+  const pos = { x: 0, y: 0 };   // where the board is drawn
+  const target = { x: 0, y: 0 };// where it's gliding to
+  let ease = 0.14;
+  let raf = 0;
+  let drag = null;
+  let dragged = false;
+
+  const clampTo = (v, room) => (room >= 0 ? room / 2 : Math.min(0, Math.max(room, v)));   // room: view minus board
+  const draw = () => { board.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`; };
+  function frame() {
+    pos.x += (target.x - pos.x) * ease;
+    pos.y += (target.y - pos.y) * ease;
+    const done = Math.abs(target.x - pos.x) < 0.3 && Math.abs(target.y - pos.y) < 0.3;
+    if (done) { pos.x = target.x; pos.y = target.y; }
+    draw();
+    raf = done ? 0 : requestAnimationFrame(frame);
+  }
+  function moveTo(x, y, instant = false) {
+    target.x = clampTo(x, view.w - size.w);
+    target.y = clampTo(y, view.h - size.h);
+    if (instant || reduceMotion) {
+      pos.x = target.x;
+      pos.y = target.y;
+      draw();
+    } else if (!raf) {
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function layout() {
+    const on = boardMode.matches;
+    canvasStage.classList.toggle("is-board", on);
+    document.getElementById("canvas-intro").textContent = on
+      ? "Drag to look around. Click any piece to see it full size."
+      : "Swipe to look around. Tap any piece to see it full size.";
+    if (!on) {
+      els.forEach((el) => el.removeAttribute("style"));
+      board.removeAttribute("style");
+      return;
+    }
+    // Keep the same part of the board in view when the window changes size
+    const fx = size.w ? (view.w / 2 - pos.x) / size.w : 0.5;
+    const fy = size.h ? (view.h / 2 - pos.y) / size.h : 0.5;
+    view = { w: canvasStage.clientWidth, h: canvasStage.clientHeight };
+    const cols = view.w >= 900 ? 4 : 3;
+    const colW = Math.round(Math.max(240, Math.min(420, view.w * (cols === 4 ? 0.27 : 0.34))));
+    const gap = Math.round(Math.max(20, view.w * 0.02));
+    const pad = Math.round(view.w * 0.07);
+    const stagger = [0.5, 0, 0.9, 0.2];   // each column starts a little lower or higher
+    const heights = Array.from({ length: cols }, (_, c) => pad + stagger[c % stagger.length] * colW * 0.45);
+    els.forEach((el, i) => {
+      const c = heights.indexOf(Math.min(...heights));   // the next piece goes in the shortest column
+      const h = Math.round(colW / ratios[i]);
+      el.style.cssText = `left:${pad + c * (colW + gap)}px; top:${Math.round(heights[c])}px; width:${colW}px; height:${h}px`;
+      heights[c] += h + gap;
+    });
+    size = { w: pad * 2 + cols * colW + (cols - 1) * gap, h: Math.round(Math.max(...heights) - gap + pad) };
+    board.style.width = `${size.w}px`;
+    board.style.height = `${size.h}px`;
+    moveTo(view.w / 2 - fx * size.w, view.h / 2 - fy * size.h, true);
+  }
+
+  // Lay out once the pictures' shapes are known (from the small thumbnails)
+  Promise.all(pieces.map((p) => loadImg(p.thumb))).then((imgs) => {
+    ratios = imgs.map((img) => (img ? img.naturalWidth / img.naturalHeight : 4 / 3));
+    els.forEach((el, i) => { el.firstElementChild.style.aspectRatio = ratios[i]; });
+    layout();
+    canvasStage.classList.add("is-ready");
+    // The first time it comes into view the board drifts gently into place, a hint that it moves
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting || !boardMode.matches || drag) return;
+      io.disconnect();
+      const end = { ...target };
+      moveTo(end.x + view.w * 0.12, end.y + view.h * 0.12, true);
+      ease = 0.045;
+      moveTo(end.x, end.y);
+    }, { threshold: 0.35 }).observe(canvasStage);
+  });
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
+  boardMode.addEventListener("change", layout);
+
+  // Drag with the mouse; let go mid-move and it carries on a little
+  canvasStage.addEventListener("pointerdown", (e) => {
+    if (!canvasStage.classList.contains("is-board") || e.button !== 0) return;
+    ease = 0.14;
+    dragged = false;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: target.x, ty: target.y, lx: e.clientX, ly: e.clientY, lt: e.timeStamp, vx: 0, vy: 0 };
+  });
+  canvasStage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!dragged) {
+      if (Math.hypot(dx, dy) < 6) return;   // still a click
+      dragged = true;
+      canvasStage.setPointerCapture(e.pointerId);
+      canvasStage.classList.add("is-dragging", "was-dragged");
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lt);
+    drag.vx = (e.clientX - drag.lx) / dt;
+    drag.vy = (e.clientY - drag.ly) / dt;
+    drag.lx = e.clientX;
+    drag.ly = e.clientY;
+    drag.lt = e.timeStamp;
+    moveTo(drag.tx + dx, drag.ty + dy);
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (dragged) {
+      const still = e.timeStamp - drag.lt > 90;   // held still before letting go: no throw
+      if (!still) moveTo(target.x + drag.vx * 240, target.y + drag.vy * 240);
+      canvasStage.classList.remove("is-dragging");
+    }
+    drag = null;
+  };
+  canvasStage.addEventListener("pointerup", endDrag);
+  canvasStage.addEventListener("pointercancel", endDrag);
+
+  // Sideways trackpad swipes (and Shift + wheel) move the board; plain scrolling still scrolls the page
+  canvasStage.addEventListener("wheel", (e) => {
+    if (!canvasStage.classList.contains("is-board") || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    ease = 0.14;
+    moveTo(target.x - e.deltaX, target.y);
+  }, { passive: false });
+
+  // Tabbing through the pieces brings each one into view
+  board.addEventListener("focusin", (e) => {
+    const el = e.target.closest(".piece");
+    if (!el || !canvasStage.classList.contains("is-board") || !el.matches(":focus-visible")) return;
+    ease = 0.14;
+    moveTo(view.w / 2 - (el.offsetLeft + el.offsetWidth / 2), view.h / 2 - (el.offsetTop + el.offsetHeight / 2));
+  });
 }
 
 // ---------- Work ----------

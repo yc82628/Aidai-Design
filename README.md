@@ -10,7 +10,7 @@ Navigation follows two references: a top bar that's always visible with the curr
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | One piece fills the first screen (`SITE.cover`, its film looping), with **Follow its journey** and **Showreel**. Then **the journey**: how that piece came together, step by step. Then big tiles of the rest of the work. No contact details here. |
+| Home | `index.html` | One piece fills the first screen (`SITE.cover`, its film looping), with **Follow its journey** and **Showreel**. Then **the canvas**: a wall of her best pieces to drag around (a strip to swipe on phones); click one to see it full size. Then **the journey**: how the cover piece came together, step by step. Ends with one link to Work with. No contact details here. |
 | Work | `work.html` | A centred heading with chapter buttons, then the work, in four chapters. |
 | Upcoming | `upcoming.html` | What she's making next, as cards with a status (in progress, planned, idea), plus links to follow along. |
 | About | `about.html` | Name, role, bio, portrait, experience, education, toolkit, and a link to Work with. |
@@ -31,6 +31,7 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 
 1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, bio, email, location, toolkit, links, availability). Anything in the HTML marked `data-site="…"` shows that value.
 2. **Cover:** `SITE.cover` is the slug of the piece on the home page. Its `journey` (in `PROJECTS`) is the story under it: a title, an intro, and steps with a label, title, text, tools and an `img` or `video`. Sketches, tests and failed attempts make the best steps.
+   **Canvas:** `CANVAS` lists the pieces on the home wall, in order: `"rain-doll/2"` (a project still), `"plough-fan"` (a project's poster and film), `"art/04"` (a 2D piece) or `"motion/after-effects"`. Eight to twelve, mixing the disciplines.
 3. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
 4. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
 5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. The Work with colours are set at `body[data-page="connect"]` in `styles.css`.
