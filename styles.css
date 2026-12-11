@@ -752,6 +752,7 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
   font-size: 14px;
   color: var(--muted);
 }
+.footer__sep { margin-inline: 6px; opacity: .5; }
 .footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
 .footer__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .footer__links a { text-decoration: none; }
