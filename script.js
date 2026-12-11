@@ -28,6 +28,10 @@ const SITE = {
   portrait: "",
   // Or an animated avatar on the home page: a short looping video, e.g. "videos/avatar.mp4". Shown over the photo.
   avatar: "",
+  // Her logo in the top bar (images/logo.png), and a light version for the dark Work with page.
+  // Leave logo empty ("") to show her name in text instead.
+  logo: "images/logo.png",
+  logoLight: "images/logo-light.png",
   availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };
 
@@ -36,7 +40,15 @@ document.querySelectorAll("[data-site]").forEach((el) => {
   if (typeof value === "string") el.textContent = value;
 });
 document.querySelectorAll(".js-email").forEach((a) => { a.href = `mailto:${SITE.email}`; });
-document.querySelector(".mark")?.setAttribute("aria-label", `${SITE.name}, home`);
+const markEl = document.querySelector(".mark");
+if (markEl) {
+  markEl.setAttribute("aria-label", `${SITE.name}, home`);
+  if (SITE.logo) {
+    const src = page === "connect" && SITE.logoLight ? SITE.logoLight : SITE.logo;
+    markEl.innerHTML = `<img src="${src}" alt="" width="54" height="52">`;
+    markEl.classList.add("mark--logo");
+  }
+}
 
 
 // ---------- Placeholder art ----------

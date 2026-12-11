@@ -25,7 +25,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }   /* clears the top bar */
 body { overflow-x: clip; }
 body {
   margin: 0;
@@ -145,6 +145,8 @@ p { text-wrap: pretty; }
   transition: background .4s, color .4s, border-color .4s;
 }
 .mark { margin-right: auto; font: 400 clamp(32px, 2.8vw, 42px)/1 var(--serif); text-decoration: none; }
+.mark--logo { margin-block: -6px; }   /* the logo may be taller than the bar's text, without making the bar taller */
+.mark--logo img { display: block; width: auto; height: 62px; }   /* SITE.logo */
 .topbar__nav { display: flex; gap: clamp(18px, 2.4vw, 34px); }
 .topbar__nav a,
 .topbar__cta { font-size: 15px; font-weight: 500; text-decoration: none; }
@@ -1013,6 +1015,7 @@ body[data-page="connect"] .contact__social { justify-content: center; }   /* sta
   .topbar__nav,
   .topbar__cta { display: none; }
   .menu-toggle { display: flex; }
+  .mark--logo img { height: 50px; }
   .intro { grid-template-columns: 1fr; min-height: 0; gap: 28px; padding-top: calc(92px + env(safe-area-inset-top)); }
   .intro__portrait { justify-self: start; width: min(52vw, 240px); border-radius: 18px; }
   .intro { gap: 22px; }

@@ -41,7 +41,9 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 
 ## Link previews and tab icon
 
-When the link is shared (LinkedIn, Instagram, messages) it shows `images/share.jpg` with the page's title and description. Those tags sit at the top of each page and use the full address, `https://aidai-design.vercel.app/`: change it there if the site moves to its own domain. The tab icon is `favicon.svg` (and `apple-touch-icon.png` for phones' home screens).
+When the link is shared (LinkedIn, Instagram, messages) it shows `images/share.jpg` with the page's title and description. Those tags sit at the top of each page and use the full address, `https://aidai-design.vercel.app/`: change it there if the site moves to its own domain. The tab icon is `favicon.png` (and `apple-touch-icon.png` for phones' home screens), the brush circle from her logo.
+
+**Logo:** `SITE.logo` (`images/logo.png`) shows in the top bar of every page, with `SITE.logoLight` on the dark Work with page. Set `logo` to `""` to show her name in text instead.
 
 ## Changing the work
 
