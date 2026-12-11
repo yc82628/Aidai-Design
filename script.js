@@ -20,8 +20,8 @@ const SITE = {
   email: "hello@example.com",          // placeholder
   toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
   // Social profiles, shown as icons in the footer, on Upcoming and on Work with.
-  // Instagram is still a placeholder: swap in her profile link, e.g. "https://www.instagram.com/handle/".
-  links: [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/in/aidai-seidahmatova-241849247/"]],
+  // To show Instagram too, add ["Instagram", "https://www.instagram.com/handle/"] (its icon is ready in ICONS).
+  links: [["LinkedIn", "https://www.linkedin.com/in/aidai-seidahmatova-241849247/"]],
   cover: "calla-lily",                 // the piece that fills the home page (a slug from PROJECTS) and whose journey follows
   availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };

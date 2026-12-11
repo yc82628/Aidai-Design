@@ -796,7 +796,7 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 .contact__email:hover { background-size: 100% .08em; }
 .contact__social { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
 
-/* Social icons (Instagram, LinkedIn): ink-coloured, ember orange on hover. Built from SITE.links in script.js */
+/* Social icons (LinkedIn for now): ink-coloured, ember orange on hover. Built from SITE.links in script.js */
 .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .social a {
   display: inline-flex;
