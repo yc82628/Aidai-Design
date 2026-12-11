@@ -15,6 +15,7 @@ Navigation follows two references: a top bar that's always visible with the curr
 | Upcoming | `upcoming.html` | What she's making next, as cards with a status (in progress, planned, idea), plus links to follow along. |
 | About | `about.html` | Name, role, bio, portrait, experience, education, toolkit, and a link to Work with. |
 | Work with | `connect.html` | The business page, in flipped (dark) colours: what she can help with (each linking to examples), how working together goes, email, an enquiry button and links. |
+| Not found | `404.html` | Shown for any address that doesn't exist, with links back to Home and Work. |
 
 ### How each kind of work is shown (Work page)
 
@@ -35,6 +36,10 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 3. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
 4. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
 5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. The Work with colours are set at `body[data-page="connect"]` in `styles.css`.
+
+## Link previews and tab icon
+
+When the link is shared (LinkedIn, Instagram, messages) it shows `images/share.jpg` with the page's title and description. Those tags sit at the top of each page and use the full address, `https://aidai-design.vercel.app/`: change it there if the site moves to its own domain. The tab icon is `favicon.svg` (and `apple-touch-icon.png` for phones' home screens).
 
 ## Changing the work
 

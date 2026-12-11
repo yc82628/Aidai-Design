@@ -20,8 +20,8 @@ const SITE = {
   email: "hello@example.com",          // placeholder
   toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
   // Social profiles, shown as icons in the footer, on Upcoming and on Work with.
-  // Placeholders: swap in her profile links, e.g. "https://www.instagram.com/handle/".
-  links: [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/"]],
+  // Instagram is still a placeholder: swap in her profile link, e.g. "https://www.instagram.com/handle/".
+  links: [["Instagram", "https://www.instagram.com/"], ["LinkedIn", "https://www.linkedin.com/in/aidai-seidahmatova-241849247/"]],
   cover: "calla-lily",                 // the piece that fills the home page (a slug from PROJECTS) and whose journey follows
   availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };
@@ -1000,7 +1000,7 @@ if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).jo
 // Add an icon here to offer another network in SITE.links.
 const ICONS = {
   Instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>`,
-  LinkedIn: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><g class="icon-cut"><circle cx="8.1" cy="7.3" r="1.45"/><rect x="6.85" y="9.6" width="2.5" height="7.6" rx=".3"/><path d="M10.95 9.6h2.4v1.05c.5-.78 1.4-1.25 2.55-1.25 1.95 0 3.05 1.3 3.05 3.6v4.2h-2.5v-3.85c0-1.1-.45-1.75-1.4-1.75-1 0-1.6.68-1.6 1.75v3.85h-2.5z"/></g></svg>`,
+  LinkedIn: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="3.2" fill="currentColor"/><g class="icon-cut"><circle cx="7.3" cy="7.35" r="1.85"/><rect x="5.6" y="10" width="3.4" height="8.15"/><path d="M10.6 10h2.9v1.3c.45-.8 1.3-1.5 2.55-1.5 2 0 2.75 1.3 2.75 3.4v4.95h-2.95v-4.2c0-.95-.25-1.6-1.15-1.6s-1.2.65-1.2 1.6v4.2h-2.9z"/></g></svg>`,
 };
 // Opens her profile in a new tab. withLabel shows the network's name beside the icon.
 const socialHTML = (withLabel) => SITE.links.map(([label, href]) => `

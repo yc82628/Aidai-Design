@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Aidai Seidahmatova</title>
+  <meta name="robots" content="noindex">
+  <!-- Shown for any address that doesn't exist, at any depth: links and files resolve from the site root -->
+  <base href="/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aidai Seidahmatova">
+  <meta property="og:title" content="Upcoming — Aidai Seidahmatova">
+  <meta property="og:description" content="What Aidai Seidahmatova is making next.">
+  <meta property="og:url" content="https://aidai-design.vercel.app/upcoming.html">
+  <meta property="og:image" content="https://aidai-design.vercel.app/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calla Lily, a glass flower by Aidai Seidahmatova">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lost">
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- Top bar: always visible, so it's clear where you are and where you can go.
+       On phones the links fold into the Menu button. Text marked data-site comes from SITE in script.js -->
+  <header class="topbar">
+    <a href="index.html" class="mark" data-site="name">Aidai</a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="work.html" data-page="work">Work</a>
+      <a href="upcoming.html" data-page="upcoming">Upcoming</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+    <a class="topbar__cta" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__dot" aria-hidden="true"></span>
+    </button>
+  </header>
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="backdrop__art" aria-hidden="true"></div>
+    <nav class="backdrop__nav" aria-label="Site">
+      <ol>
+        <li><a href="index.html" data-page="home"><span>01</span>Home</a></li>
+        <li><a href="work.html" data-page="work"><span>02</span>Work</a></li>
+        <li><a href="upcoming.html" data-page="upcoming"><span>03</span>Upcoming</a></li>
+        <li><a href="about.html" data-page="about"><span>04</span>About</a></li>
+      </ol>
+      <!-- The business side sits apart from the art pages -->
+      <a class="backdrop__connect" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span> <span aria-hidden="true">→</span></a>
+    </nav>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
+  </div>
+
+  <main id="top">
+
+    <!-- Not found: any address that doesn't exist lands here -->
+    <header class="page-head lost" data-watermark="404">
+      <p class="eyebrow">Page not found</p>
+      <h1 class="page-head__title">Lost in the <em>render</em></h1>
+      <p class="page-head__intro">This page doesn't exist, or it has moved. The work is still here.</p>
+      <div class="lost__actions">
+        <a class="btn btn--ink" href="index.html">Back to the home page</a>
+        <a class="btn btn--outline" href="work.html">See the work <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <footer class="footer">
+      <span>© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span></span>
+      <nav class="footer__links" aria-label="More">
+        <a href="upcoming.html">Upcoming</a>
+        <a href="connect.html">Work with <span data-site="name">Aidai</span></a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

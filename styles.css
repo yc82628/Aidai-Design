@@ -44,6 +44,31 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* For keyboard users: the first Tab offers a jump past the menu */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translate(-50%, -160%);
+  transition: transform .25s var(--ease);
+}
+.skip-link:focus { transform: translate(-50%, 0); }
+
+/* Moving between pages: the page fades across while the top bar stays put (browsers that support it) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .topbar { view-transition-name: topbar; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .35s; }
+}
+
 .eyebrow { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
 .tag {
   display: inline-block;
@@ -498,6 +523,8 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 .is-board.was-dragged .canvas__hint { opacity: 0; transform: translate(-50%, 10px); }
 
 /* ---------- Page heads (Work, Upcoming, Work with) and chapter pills ---------- */
+.lost { min-height: 78svh; align-content: center; }
+.lost__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 .page-head {
   display: grid;
   justify-items: center;
