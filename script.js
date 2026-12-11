@@ -1040,6 +1040,10 @@ const ICONS = {
 const socialHTML = (withLabel) => SITE.links.map(([label, href]) => `
   <li><a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${SITE.name} on ${label}" title="${label}">${ICONS[label] || ""}${withLabel ? `<span>${label}</span>` : ""}</a></li>`).join("");
 
+// Beside the buttons in the home page intro
+const introSocial = document.getElementById("intro-social");
+if (introSocial) introSocial.innerHTML = socialHTML(false);
+
 const socialEl = document.getElementById("social");
 if (socialEl) {
   socialEl.classList.add("social");

@@ -336,13 +336,15 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 .intro__role { margin: 16px 0 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .intro__summary { margin: 14px 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19px); }
 .intro__tools { margin-top: 22px; }
-.intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+.intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.social.intro__social { margin-top: 22px; }   /* .social resets margins further down */
 /* The lines arrive one after another */
 .intro__text > :nth-child(2) { transition-delay: .06s; }
 .intro__text > :nth-child(3) { transition-delay: .12s; }
 .intro__text > :nth-child(4) { transition-delay: .18s; }
 .intro__text > :nth-child(5) { transition-delay: .24s; }
 .intro__text > :nth-child(6) { transition-delay: .3s; }
+.intro__text > :nth-child(7) { transition-delay: .36s; }
 
 /* ---------- Home: the journey (how one piece came together) ---------- */
 .journey { max-width: var(--max); margin-inline: auto; padding: clamp(80px, 11vw, 168px) var(--gutter) clamp(48px, 6vw, 88px); }
