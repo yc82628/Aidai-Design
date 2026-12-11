@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How it was made — Aidai Seidahmatova</title>
+  <meta name="description" content="How Aidai Seidahmatova's pieces came together, step by step.">
+  <!-- Tab icon, and the preview card when the link is shared (LinkedIn, Instagram, messages).
+       If the site moves to its own domain, change the address in og:url and og:image. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aidai Seidahmatova">
+  <meta property="og:title" content="How it was made — Aidai Seidahmatova">
+  <meta property="og:description" content="How Aidai Seidahmatova's pieces came together, step by step.">
+  <meta property="og:url" content="https://aidai-design.vercel.app/process.html">
+  <meta property="og:image" content="https://aidai-design.vercel.app/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calla Lily, a glass flower by Aidai Seidahmatova">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="process">
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- Top bar: always visible, so it's clear where you are and where you can go.
+       On phones the links fold into the Menu button. Text marked data-site comes from SITE in script.js -->
+  <header class="topbar">
+    <a href="index.html" class="mark" data-site="name">Aidai</a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="work.html" data-page="work">Work</a>
+      <a href="upcoming.html" data-page="upcoming">Upcoming</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+    <a class="topbar__cta" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="backdrop">
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__dot" aria-hidden="true"></span>
+    </button>
+  </header>
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="backdrop__art" aria-hidden="true"></div>
+    <nav class="backdrop__nav" aria-label="Site">
+      <ol>
+        <li><a href="index.html" data-page="home"><span>01</span>Home</a></li>
+        <li><a href="work.html" data-page="work"><span>02</span>Work</a></li>
+        <li><a href="upcoming.html" data-page="upcoming"><span>03</span>Upcoming</a></li>
+        <li><a href="about.html" data-page="about"><span>04</span>About</a></li>
+      </ol>
+      <!-- The business side sits apart from the art pages -->
+      <a class="backdrop__connect" href="connect.html" data-page="connect">Work with <span data-site="name">Aidai</span> <span aria-hidden="true">→</span></a>
+    </nav>
+    <p class="backdrop__foot" data-site="disciplines">3D animation · Motion graphics · 2D art</p>
+  </div>
+
+  <main id="top">
+
+    <!-- How it was made: one piece's story, step by step. process.html?piece=calla-lily shows that
+         project's `journey` (in PROJECTS, script.js). Without a piece, it lists every piece that has one -->
+    <section class="journey" id="journey">
+      <header class="journey__head reveal" data-watermark="Process">
+        <p class="eyebrow">How it was made</p>
+        <h1 class="journey__title" id="journey-title"></h1>
+        <p class="journey__intro" id="journey-intro"></p>
+      </header>
+      <ol class="journey__steps" id="journey-steps"></ol>
+    </section>
+
+    <a class="next" href="index.html#canvas">
+      <span class="eyebrow">Back to</span>
+      <span class="next__title">Selected pieces <span class="next__arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <footer class="footer">
+      <span class="footer__rights">© <span class="js-year"></span> <span data-site="fullName">Aidai Seidahmatova</span> <span class="footer__sep" aria-hidden="true">|</span> All Rights Reserved</span>
+      <nav class="footer__links" aria-label="More">
+        <a href="upcoming.html">Upcoming</a>
+        <a href="connect.html">Work with <span data-site="name">Aidai</span></a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

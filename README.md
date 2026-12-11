@@ -10,11 +10,12 @@ Navigation follows two references: a top bar that's always visible with the curr
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | One piece fills the first screen (`SITE.cover`, its film looping), with **Follow its journey** and **Showreel**. Then **the canvas**: a wall of her best pieces to drag around (a strip to swipe on phones); click one to see it full size. Then **the journey**: how the cover piece came together, step by step. Ends with one link to Work with. No contact details here. |
+| Home | `index.html` | **The intro**: her picture (a photo or an animated avatar) beside her name, role, a two-sentence summary, her tools, and buttons to the work, Work with, and the showreel. Then **the canvas**: a wall of her best pieces to drag around (a strip to swipe on phones); click one to see it full size, or, if it has a story, how it was made. Ends with one link to Work with. No contact details here. |
 | Work | `work.html` | A centred heading with chapter buttons, then the work, in four chapters. |
 | Upcoming | `upcoming.html` | What she's making next, as cards with a status (in progress, planned, idea), plus links to follow along. |
 | About | `about.html` | Name, role, bio, portrait, experience, education, toolkit, and a link to Work with. |
 | Work with | `connect.html` | The business page, in flipped (dark) colours: what she can help with (each linking to examples), how working together goes, email, an enquiry button and links. |
+| How it was made | `process.html?piece=…` | One piece's story, step by step: the idea, the tries, the result. Opened from the canvas (pieces marked **Process**) and from the project on the Work page. Without `?piece=` it lists every piece that has a story. |
 | Not found | `404.html` | Shown for any address that doesn't exist, with links back to Home and Work. |
 
 ### How each kind of work is shown (Work page)
@@ -30,9 +31,10 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 
 ## Making it for another artist
 
-1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, bio, email, location, toolkit, links, availability). Anything in the HTML marked `data-site="…"` shows that value.
-2. **Cover:** `SITE.cover` is the slug of the piece on the home page. Its `journey` (in `PROJECTS`) is the story under it: a title, an intro, and steps with a label, title, text, tools and an `img` or `video`. Sketches, tests and failed attempts make the best steps.
-   **Canvas:** `CANVAS` lists the pieces on the home wall, in order: `"rain-doll/2"` (a project still), `"plough-fan"` (a project's poster and film), `"art/04"` (a 2D piece) or `"motion/after-effects"`. Eight to twelve, mixing the disciplines.
+1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, the home page's `hello`, bio, email, location, toolkit, links, availability). Anything in the HTML marked `data-site="…"` shows that value.
+2. **Picture:** `SITE.portrait` is her photo (portrait shaped, at least 1200px tall), on the home page and About. `SITE.avatar` is an optional animated avatar, a short looping video, shown over the photo on the home page. Until one is set, a stand-in shows with "Photo coming soon".
+   **How it was made:** give a project in `PROJECTS` a `journey` and it gets its own page, `process.html?piece=its-slug`, linked from the canvas and the Work page. A journey is a title, an intro, and steps with a label, title, text, tools and an `img` or `video`. Sketches, tests and failed attempts make the best steps.
+   **Canvas:** `CANVAS` lists the pieces on the home wall, in order: `"rain-doll/2"` (a project still), `"plough-fan"` (a project's poster and film), `"art/04"` (a 2D piece) or `"motion/after-effects"`. Eight to twelve, mixing the disciplines. A piece from a project with a `journey` opens its How it was made page.
 3. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
 4. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
 5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. The Work with colours are set at `body[data-page="connect"]` in `styles.css`.

@@ -22,7 +22,12 @@ const SITE = {
   // Social profiles, shown as icons in the footer, on Upcoming and on Work with.
   // To show Instagram too, add ["Instagram", "https://www.instagram.com/handle/"] (its icon is ready in ICONS).
   links: [["LinkedIn", "https://www.linkedin.com/in/aidai-seidahmatova-241849247/"]],
-  cover: "calla-lily",                 // the piece that fills the home page (a slug from PROJECTS) and whose journey follows
+  // The home page intro, under her name
+  hello: "I model, texture and animate in Maya and ZBrush, with motion graphics and 2D illustration alongside. Below is a wall of my favourite pieces: open any of them, and some show how they were made.",
+  // Her picture on the home page and About: a photo, portrait shaped and at least 1200px tall, e.g. "images/aidai.webp".
+  portrait: "",
+  // Or an animated avatar on the home page: a short looping video, e.g. "videos/avatar.mp4". Shown over the photo.
+  avatar: "",
   availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
 };
 
@@ -35,14 +40,16 @@ document.querySelector(".mark")?.setAttribute("aria-label", `${SITE.name}, home`
 
 
 // ---------- Placeholder art ----------
-// Only the About portrait is still a placeholder.
+// The stand-in portrait, shown until SITE.portrait is set.
 const svgURI = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 
 const portraitArt = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
-  <rect width="800" height="1000" fill="#2a2a2c"/>
-  <circle cx="400" cy="400" r="150" fill="#56565a"/>
-  <path d="M130 1000c0-190 120-330 270-330s270 140 270 330z" fill="#56565a"/>
+  <defs><radialGradient id="g" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#3a302a"/><stop offset="1" stop-color="#1c1b19"/></radialGradient></defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="400" r="138" fill="#4a3f37"/>
+  <path d="M150 1000c0-180 112-316 250-316s250 136 250 316z" fill="#4a3f37"/>
 </svg>`);
+const portraitSrc = SITE.portrait || portraitArt;
 
 // ---------- Media ----------
 // Aidai's files live in images/ and videos/ (copied from the old Wix site).
@@ -57,7 +64,7 @@ const REEL = { type: "youtube", src: "oyo0PZplCwE" };
 // ---------- Projects (3D animation and 3D stills) ----------
 // Each one gets a spread on the Work page: title page with the story and facts,
 // the video on a black stage (if it has one), then its stills as an Ember Reveal with a strip.
-// `poster` defaults to the first still. SITE.cover picks the one on the home page.
+// `poster` defaults to the first still. A `journey` gives the project a "How it was made" page (process.html?piece=slug).
 // `slug` is the anchor (work.html#slug) and the name of its folder in images/.
 const PROJECTS = [
   {
@@ -83,7 +90,8 @@ const PROJECTS = [
     loop: "videos/calla-lily.mp4", video: "videos/calla-lily.mp4",
     from: 2,   // the film opens on white: loops start 2 seconds in
     stills: shots("calla-lily", 3),
-    // The journey under the home cover when this is SITE.cover: how the piece came together,
+    // How it was made: its own page (process.html?piece=calla-lily), opened from the canvas and the Work page.
+    // How the piece came together,
     // step by step, in Aidai's words. Each step takes an `img` or a `video`.
     // Sketches, early tests and the attempts that didn't work belong here too: add them as steps.
     journey: {
@@ -568,32 +576,35 @@ function playOnHover(tiles) {
 }
 
 // ---------- Home ----------
-// One piece fills the first screen (SITE.cover), then the canvas of her best pieces, then the cover piece's journey.
-const coverEl = document.getElementById("cover");
-const coverPiece = PROJECTS.find((p) => p.slug === SITE.cover) || PROJECTS[0];
-if (coverEl) {
-  const p = coverPiece;
-  const poster = document.getElementById("cover-poster");
-  poster.src = p.poster;
-  poster.alt = p.title;
-  document.getElementById("cover-title").textContent = p.title;
-  document.getElementById("cover-kind").textContent = p.kind;
-  const video = document.getElementById("cover-video");
-  if (p.loop) {
-    video.src = p.loop;
-    video.loop = true;
-    video.classList.add("autoplay");   // played and paused by "Inline loops" below
-    if (p.from) video.dataset.from = p.from;
-  } else {
-    video.remove();
+// An intro (her picture and who she is), then the canvas of her best pieces.
+const introEl = document.getElementById("intro");
+if (introEl) {
+  const img = document.getElementById("intro-portrait");
+  img.src = portraitSrc;
+  if (SITE.portrait || SITE.avatar) {
+    img.alt = SITE.fullName;
+    document.getElementById("intro-soon").remove();
   }
+  if (SITE.avatar) {
+    img.insertAdjacentHTML("afterend", `<video class="autoplay" src="${SITE.avatar}" muted loop playsinline preload="auto" aria-hidden="true"></video>`);
+  }
+  document.getElementById("intro-tools").innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).join("");
   const reelPlay = document.getElementById("reel-play");
   reelPlay.addEventListener("click", () => {
     openViewer([REEL ? { ...REEL, caption: "Showreel" } : { type: "video", src: null, caption: "Showreel" }], 0, reelPlay);
   });
+}
 
-  const j = p.journey;
+// ---------- How it was made (process.html) ----------
+// process.html?piece=calla-lily tells that project's `journey` step by step.
+// Without a piece (or an unknown one) it lists every project that has a journey.
+const journeyEl = document.getElementById("journey");
+if (journeyEl) {
+  const slug = new URLSearchParams(location.search).get("piece");
+  const p = PROJECTS.find((x) => x.slug === slug && x.journey);
+  const j = p?.journey;
   if (j) {
+    document.title = `How ${p.title} was made — ${SITE.fullName}`;
     document.getElementById("journey-title").innerHTML = j.title;
     document.getElementById("journey-intro").textContent = j.intro;
     const total = String(j.steps.length).padStart(2, "0");
@@ -621,13 +632,22 @@ if (coverEl) {
     const watch = document.getElementById("journey-watch");
     watch?.addEventListener("click", () => openViewer([{ type: "video", src: p.video, caption: p.title }], 0, watch));
   } else {
-    document.getElementById("journey").remove();
-    document.getElementById("journey-link").remove();
+    const told = PROJECTS.filter((x) => x.journey);
+    document.getElementById("journey-title").innerHTML = "How it was <em>made</em>";
+    document.getElementById("journey-intro").textContent = told.length
+      ? "The story behind each piece: the idea, the tries that didn't work, and how it came together."
+      : "Stories of how each piece came together are on their way.";
+    document.getElementById("journey-steps").outerHTML = `<ul class="process-list">${told.map((x) => `
+      <li><a class="process-card reveal" href="process.html?piece=${x.slug}">
+        <img src="${x.poster}" alt="" loading="lazy">
+        <span class="process-card__title">${x.title}</span>
+        <span class="process-card__kind">${x.kind}</span>
+      </a></li>`).join("")}</ul>`;
   }
 }
 
 // ---------- Canvas (home page) ----------
-// A wall of her best pieces under the cover. With a mouse it's a board to drag around;
+// A wall of her best pieces under the intro. With a mouse it's a board to drag around;
 // on phones and touch screens it's a strip to swipe. Clicking a piece opens it full size.
 // Each entry is one piece, in order:
 //   "rain-doll/2"            still 2 of a project
@@ -635,9 +655,10 @@ if (coverEl) {
 //   "art/04"                 a 2D piece (images/art/04.webp)
 //   "motion/after-effects"   a motion graphics piece from MOTION
 // Eight to twelve works best. Mix the disciplines so her range shows at a glance.
+// A piece from a project with a `journey` opens its "How it was made" page instead of the full-size view.
 const CANVAS = [
   "rain-doll/2", "flora-for-you", "art/04", "japanese-mask/1",
-  "plough-fan", "art/07", "rooms/1", "motion/after-effects",
+  "plough-fan", "calla-lily/2", "art/07", "rooms/1", "motion/after-effects",
   "japanese-mask/2", "art/17", "rain-doll/4", "art/08",
 ];
 
@@ -657,9 +678,10 @@ function canvasPiece(key) {
   const p = PROJECTS.find((x) => x.slug === a);
   const still = b && p?.stills[Number(b) - 1];
   if (!p || (b && !still)) return null;
+  const story = p.journey ? `process.html?piece=${p.slug}` : null;
   return still
-    ? { title: p.title, kind: p.tag, full: still.full, thumb: still.thumb }
-    : { title: p.title, kind: p.tag, full: p.poster, thumb: p.poster, loop: p.loop, play: p.video ? { type: "video", src: p.video } : null };
+    ? { title: p.title, kind: p.tag, full: still.full, thumb: still.thumb, story }
+    : { title: p.title, kind: p.tag, full: p.poster, thumb: p.poster, loop: p.loop, play: p.video ? { type: "video", src: p.video } : null, story };
 }
 
 const canvasStage = document.getElementById("canvas-stage");
@@ -669,12 +691,13 @@ if (canvasStage) {
   // The viewer's arrows step through the whole wall
   const viewerSet = pieces.map((p) => ({ ...(p.play || { type: "image", src: p.full }), caption: `${p.title} · ${p.kind}` }));
   board.innerHTML = pieces.map((p, i) => `
-    <button class="piece" type="button" data-i="${i}" aria-label="${p.title}, ${p.kind}. View full size">
+    <button class="piece${p.story ? " piece--story" : ""}" type="button" data-i="${i}" aria-label="${p.title}, ${p.kind}. ${p.story ? "See how it was made" : "View full size"}">
       <span class="piece__media">
         <img src="${p.thumb}" ${p.thumb !== p.full ? `srcset="${p.thumb} 320w, ${p.full} 1600w" sizes="(max-width: 760px) 80vw, 30vw"` : ""} alt="" draggable="false" loading="lazy">
         ${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video><span class="tag piece__badge">Video</span>` : ""}
+        ${p.story ? `<span class="tag piece__badge piece__badge--story">Process</span>` : ""}
       </span>
-      <span class="piece__cap"><span class="piece__title">${p.title}</span><span class="piece__kind">${p.kind}</span></span>
+      <span class="piece__cap"><span class="piece__title">${p.title}</span><span class="piece__kind">${p.kind}</span>${p.story ? `<span class="piece__more">How it was made →</span>` : ""}</span>
     </button>`).join("");
   const els = [...board.querySelectorAll(".piece")];
   document.getElementById("canvas-count").textContent = `${pieces.length} selected pieces`;
@@ -683,7 +706,9 @@ if (canvasStage) {
   board.addEventListener("click", (e) => {
     const el = e.target.closest(".piece");
     if (!el || dragged) return;   // the end of a drag isn't a click
-    openViewer(viewerSet, Number(el.dataset.i), el);
+    const piece = pieces[Number(el.dataset.i)];
+    if (piece.story) location.href = piece.story;
+    else openViewer(viewerSet, Number(el.dataset.i), el);
   });
 
   // Load the full images once the canvas is close
@@ -731,8 +756,8 @@ if (canvasStage) {
     const on = boardMode.matches;
     canvasStage.classList.toggle("is-board", on);
     document.getElementById("canvas-intro").textContent = on
-      ? "Drag to look around. Click any piece to see it full size."
-      : "Swipe to look around. Tap any piece to see it full size.";
+      ? "Drag to look around. Click a piece to see it full size, or how it was made."
+      : "Swipe to look around. Tap a piece to see it full size, or how it was made.";
     if (!on) {
       els.forEach((el) => el.removeAttribute("style"));
       board.removeAttribute("style");
@@ -876,6 +901,11 @@ if (projectsEl) {
       ${p.stills.map((s, k) => `<button data-still="${k}" aria-label="Still ${k + 1}"><img src="${s.thumb}" alt="" loading="lazy"></button>`).join("")}
     </div>`;
 
+  // Projects with a `journey` link to their "How it was made" page
+  const processLink = (p) => (p.journey
+    ? `<a class="btn btn--outline project__process" href="process.html?piece=${p.slug}">How it was made <span aria-hidden="true">→</span></a>`
+    : "");
+
   function projectHTML(p, num) {
     const film = Boolean(p.video);
     return `
@@ -891,9 +921,9 @@ if (projectsEl) {
       </div>` : `<div class="reveal">${stillsHTML(p, true)}</div>`}
       <div class="project__body${film ? " project__body--film" : ""}">
         ${film
-          ? `<div><div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}</div>
+          ? `<div><div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}${processLink(p)}</div>
              <div class="stills">${stillsHTML(p, false)}</div>`
-          : `<div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}`}
+          : `<div class="project__story">${p.story.map((s) => `<p>${s}</p>`).join("")}</div>${factsHTML(p)}${processLink(p)}`}
       </div>`;
   }
 
@@ -992,7 +1022,11 @@ if (projectsEl) {
 }
 
 // ---------- About ----------
-document.getElementById("portrait")?.setAttribute("src", portraitArt);
+const aboutPortrait = document.getElementById("portrait");
+if (aboutPortrait) {
+  aboutPortrait.src = portraitSrc;
+  if (SITE.portrait) aboutPortrait.alt = SITE.fullName;
+}
 const toolkitEl = document.getElementById("toolkit");
 if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).join("");
 // ---------- Social icons ----------
@@ -1142,10 +1176,11 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- Top bar and reading progress ----------
-// The current page is underlined. On the home page the bar sits clear over the cover until you scroll past it.
+// The current page is underlined.
 const topbar = document.querySelector(".topbar");
+const navPage = page === "process" ? "work" : page;   // "How it was made" pages belong to Work
 topbar.querySelectorAll("a[data-page]").forEach((a) => {
-  if (a.dataset.page === page) a.setAttribute("aria-current", "page");
+  if (a.dataset.page === navPage) a.setAttribute("aria-current", "page");
 });
 const progress = document.createElement("div");
 progress.className = "progress";
@@ -1153,7 +1188,6 @@ progress.setAttribute("aria-hidden", "true");
 document.body.append(progress);
 function onScroll() {
   const y = window.scrollY;
-  if (coverEl) topbar.classList.toggle("is-over-art", y < coverEl.offsetHeight - topbar.offsetHeight);
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.transform = `scaleY(${max > 0 ? Math.min(1, y / max) : 0})`;
 }

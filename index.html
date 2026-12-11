@@ -30,7 +30,7 @@
 
   <!-- Top bar: always visible, so it's clear where you are and where you can go.
        On phones the links fold into the Menu button. Text marked data-site comes from SITE in script.js -->
-  <header class="topbar is-over-art">
+  <header class="topbar">
     <a href="index.html" class="mark" data-site="name">Aidai</a>
     <nav class="topbar__nav" aria-label="Main">
       <a href="index.html" data-page="home">Home</a>
@@ -61,17 +61,23 @@
 
   <main id="top">
 
-    <!-- Cover: one piece, full screen. Which piece is SITE.cover in script.js -->
-    <section class="cover" id="cover">
-      <img class="cover__poster" id="cover-poster" alt="">
-      <video class="cover__video" id="cover-video" muted playsinline preload="auto"></video>
-      <div class="cover__caption">
-        <p class="cover__artist" data-site="fullName">Aidai Seidahmatova</p>
-        <h1 class="cover__title" id="cover-title"></h1>
-        <p class="cover__kind" id="cover-kind"></p>
-        <div class="cover__actions">
-          <a class="btn btn--light" href="#journey" id="journey-link">Follow its journey <span aria-hidden="true">↓</span></a>
-          <button class="btn btn--line" id="reel-play"><span class="btn__play" aria-hidden="true"></span>Showreel</button>
+    <!-- Intro: who she is, at a glance. Her picture is SITE.portrait (a photo) or SITE.avatar
+         (a looping animated avatar) in script.js; until one is set, a stand-in shows -->
+    <section class="intro" id="intro">
+      <figure class="intro__portrait reveal">
+        <img id="intro-portrait" alt="">
+        <span class="intro__soon" id="intro-soon">Photo coming soon</span>
+      </figure>
+      <div class="intro__text">
+        <p class="intro__hello reveal">Hi, I'm</p>
+        <h1 class="intro__name reveal" data-site="fullName">Aidai Seidahmatova</h1>
+        <p class="intro__role reveal" data-site="role">3D artist &amp; animator</p>
+        <p class="intro__summary reveal" data-site="hello"></p>
+        <ul class="tags intro__tools reveal" id="intro-tools" aria-label="Tools"></ul>
+        <div class="intro__actions reveal">
+          <a class="btn btn--ink" href="#canvas">See my work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--outline" href="connect.html">Work with me</a>
+          <button class="btn btn--plain" id="reel-play" type="button"><span class="btn__play" aria-hidden="true"></span>Showreel</button>
         </div>
       </div>
     </section>
@@ -92,16 +98,6 @@
         <span id="canvas-count"></span>
         <a class="link-arrow" href="work.html">See all the work <span aria-hidden="true">→</span></a>
       </div>
-    </section>
-
-    <!-- The journey: how the cover piece came together, step by step (its `journey` in PROJECTS) -->
-    <section class="journey" id="journey">
-      <header class="journey__head reveal" data-watermark="Journey">
-        <p class="eyebrow">The journey</p>
-        <h2 class="journey__title" id="journey-title"></h2>
-        <p class="journey__intro" id="journey-intro"></p>
-      </header>
-      <ol class="journey__steps" id="journey-steps"></ol>
     </section>
 
     <!-- One invitation to get in touch -->
