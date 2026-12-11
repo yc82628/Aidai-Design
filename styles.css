@@ -1015,7 +1015,8 @@ body[data-page="connect"] .contact__social { justify-content: center; }   /* sta
   .topbar__nav,
   .topbar__cta { display: none; }
   .menu-toggle { display: flex; }
-  .mark--logo img { height: 50px; }
+  .mark--logo { margin-block: -8px; }
+  .mark--logo img { height: 56px; }
   .intro { grid-template-columns: 1fr; min-height: 0; gap: 28px; padding-top: calc(92px + env(safe-area-inset-top)); }
   .intro__portrait { justify-self: start; width: min(52vw, 240px); border-radius: 18px; }
   .intro { gap: 22px; }
