@@ -1,10 +1,47 @@
-# Aidai-Design
+# Aidai Seidahmatova: 3D Artist & Animator Portfolio
 
-Portfolio site for Aidai Seidahmatova, 3D artist and animator. The work and its write-ups were moved over from her old Wix site (aidaianimation.wixsite.com/moonlife). The About page details (experience, education, portrait, email, links) are still placeholders.
+A hand-built portfolio website for **Aidai Seidahmatova**, a 3D artist and animator who also works in motion graphics and 2D illustration. It's made for recruiters and studios, so her art is the first thing you see on every page.
 
-## The idea
+**Live site → [aidai-design.vercel.app](https://aidai-design.vercel.app)**
 
-Built for someone from a studio judging her as an artist: **the art comes first, and the business side lives on its own page**. Warm paper background, a serif for names and titles (Instrument Serif), a plain sans for reading (DM Sans), and one ember-orange highlight.
+![The home page's art wall: 3D renders, motion pieces and 2D illustrations to drag around](docs/home-canvas.jpg)
+
+<table>
+  <tr>
+    <td width="72%"><img src="docs/process-page.jpg" alt="A How it was made page telling the story of the Calla Lily piece, step by step"></td>
+    <td width="28%"><img src="docs/phone.jpg" alt="The site on a phone: the art wall becomes a strip to swipe"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>How it was made: one piece's story, step by step</sub></td>
+    <td align="center"><sub>On a phone</sub></td>
+  </tr>
+</table>
+
+## Highlights
+
+- **A draggable art wall.** The home page opens with a short intro, then 13 pieces across 3D, motion and 2D that you drag around with a mouse or swipe through on a phone. Click any piece to see it full size.
+- **"How it was made" pages.** Pieces with a process story get a page of their own: the idea, the tests and the result, step by step.
+- **The Work page, in four chapters.** 3D animation, 3D stills, motion graphics and 2D art, each with a layout that suits it, plus a full-screen viewer for images and video.
+- **Ember Reveal.** On the 3D stills, a smouldering hole follows the cursor to peek at the next render; click to burn through.
+- **A business page of its own.** "Work with Aidai" covers what she can help with, how working together goes, and how to get in touch, kept apart from the art.
+- **Polished details.** A phone menu, smooth page transitions, keyboard controls in the viewer, a skip link, reduced motion respected, link previews for LinkedIn and messaging apps, her logo as the tab icon, and a custom 404 page.
+
+## Built with
+
+- **Plain HTML, CSS and JavaScript.** No framework and no build step, so it loads fast and is easy to host anywhere.
+- **Data-driven content.** All the text and artwork lists live in one file (`script.js`), so the site can be updated, or reused for another artist, without touching the layout.
+- **Instrument Serif and DM Sans** from Google Fonts.
+- **Hosted on Vercel.**
+
+## Credits
+
+Designed and built by [yc82628](https://github.com/yc82628) for a friend. All artwork, renders and videos © Aidai Seidahmatova. Please don't reuse them without her permission.
+
+---
+
+## The design
+
+Built for someone from a studio judging her as an artist: **the art comes first, and the business side lives on its own page**. Warm paper background, a serif for names and titles (Instrument Serif), a plain sans for reading (DM Sans), and one plum highlight (#7d4362) that suits her artwork. The Ember Reveal effect keeps its fire orange.
 
 Navigation follows two references: a top bar that's always visible with the current page underlined (on phones it folds into a **Menu** button), centred page openings with one accented word, big faint words behind section headings, "01 — 04" counters, and a thin reading-progress line down the right edge. Every page ends with a "Next" link.
 
