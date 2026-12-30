@@ -322,7 +322,7 @@ body.menu-open .topbar { background: transparent; border-color: transparent; -we
 .intro__portrait video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .intro__portrait video { opacity: 0; transition: opacity .8s var(--ease); }
 .intro__portrait video.is-playing { opacity: 1; }
-.intro__soon {
+.intro__soon {   /* the stand-in render's caption */
   position: absolute;
   left: 16px;
   bottom: 16px;
@@ -1042,3 +1042,6 @@ body[data-page="connect"] .contact__social { justify-content: center; }   /* sta
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Upcoming with nothing in it yet */
+.up-empty { margin: 0; color: var(--muted); font-size: clamp(16px, 1.2vw, 18px); }

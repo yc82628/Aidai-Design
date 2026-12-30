@@ -69,12 +69,12 @@ Ember Reveal: with a mouse, a smouldering hole follows the cursor to peek at the
 ## Making it for another artist
 
 1. **Text:** edit `SITE` at the top of `script.js` (name, full name, role, intro, the home page's `hello`, bio, email, location, toolkit, links, availability). Anything in the HTML marked `data-site="…"` shows that value.
-2. **Picture:** `SITE.portrait` is her photo (portrait shaped, at least 1200px tall), on the home page and About. `SITE.avatar` is an optional animated avatar, a short looping video, shown over the photo on the home page. Until one is set, a stand-in shows with "Photo coming soon".
+2. **Picture:** `SITE.portrait` is her photo (portrait shaped, at least 1200px tall), on the home page and About. `SITE.avatar` is an optional animated avatar, a short looping video, shown over the photo on the home page. Until one is set, one of her renders stands in (`SITE.standIn`), captioned with its title. The site never shows a generic silhouette.
    **How it was made:** give a project in `PROJECTS` a `journey` and it gets its own page, `process.html?piece=its-slug`, linked from the canvas and the Work page. A journey is a title, an intro, and steps with a label, title, text, tools and an `img` or `video`. Sketches, tests and failed attempts make the best steps.
    **Canvas:** `CANVAS` lists the pieces on the home wall, in order: `"rain-doll/2"` (a project still), `"plough-fan"` (a project's poster and film), `"art/04"` (a 2D piece) or `"motion/after-effects"`. Eight to twelve, mixing the disciplines. A piece from a project with a `journey` opens its How it was made page.
 3. **Look:** edit the settings at the top of `styles.css`: colours (`--paper`, `--ink`, `--accent`…), fonts (`--serif`, `--sans`; also change the Google Fonts link in each HTML file), corner rounding (`--radius`) and widths.
 4. **Work:** edit the lists in `script.js`: `PROJECTS`, `MOTION`, `ART`, `REEL`, and `CHAPTERS` (in the Work section) for the chapter names.
-5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. The Work with colours are set at `body[data-page="connect"]` in `styles.css`.
+5. **Upcoming and Work with:** `UPCOMING`, `SERVICES` and `STEPS` in `script.js`. Nothing made-up is ever shown: while `UPCOMING` is empty, Upcoming drops out of the menus; while `STEPS`, `SITE.email`, `SITE.availability`, `SITE.location`, `SITE.experience` or `SITE.education` are empty, their parts of the page are hidden (with no email, Work with points to LinkedIn). The Work with colours are set at `body[data-page="connect"]` in `styles.css`.
 
 ## Link previews and tab icon
 

@@ -16,23 +16,30 @@ const SITE = {
   summary: "Aidai is a 3D artist and animator working across modelling, look development, motion graphics and illustration.",
   bio: "I'm a 3D artist and animator. I model and light in Maya and ZBrush, make short animations, composite in After Effects, and draw whenever I can.",
   disciplines: "3D animation · Motion graphics · 2D art",
-  location: "City, Country",           // placeholder
-  email: "hello@example.com",          // placeholder
+  location: "",                        // e.g. "London, UK". Hidden while empty.
+  email: "",                           // her real address. While empty, the email and enquiry button are hidden
+                                       // and the Work with page points to her LinkedIn instead.
   toolkit: ["Maya", "ZBrush", "Arnold", "Blender", "Nuke", "After Effects"],
   // Social profiles, shown as icons in the footer, on Upcoming and on Work with.
   // To show Instagram too, add ["Instagram", "https://www.instagram.com/handle/"] (its icon is ready in ICONS).
   links: [["LinkedIn", "https://www.linkedin.com/in/aidai-seidahmatova-241849247/"]],
   // The home page intro, under her name
-  hello: "I model, texture and animate in Maya and ZBrush, with motion graphics and 2D illustration alongside. Below is a wall of my favourite pieces: open any of them, and some show how they were made.",
+  hello: "I model, texture and animate in Maya and ZBrush, and make motion graphics and 2D illustration alongside.",
   // Her picture on the home page and About: a photo, portrait shaped and at least 1200px tall, e.g. "images/aidai.webp".
   portrait: "",
+  // Until there's a photo, one of her renders stands in (never a generic silhouette).
+  standIn: { src: "images/rain-doll/3.webp", caption: "Rain Doll, 3D render" },
   // Or an animated avatar on the home page: a short looping video, e.g. "videos/avatar.mp4". Shown over the photo.
   avatar: "",
   // Her logo in the top bar (images/logo.png), and a light version for the dark Work with page.
   // Leave logo empty ("") to show her name in text instead.
   logo: "images/logo.png",
   logoLight: "images/logo-light.png",
-  availability: "Open to studio roles, commissions and collaborations",   // placeholder: confirm with Aidai
+  // A short status on the Work with page, in her words, e.g. "Open to studio roles". Hidden while empty.
+  availability: "",
+  // About page. Each entry is [place, detail], e.g. ["Studio name", "3D artist · 2025"]. A list hides while empty.
+  experience: [],
+  education: [],
 };
 
 document.querySelectorAll("[data-site]").forEach((el) => {
@@ -40,6 +47,8 @@ document.querySelectorAll("[data-site]").forEach((el) => {
   if (typeof value === "string") el.textContent = value;
 });
 document.querySelectorAll(".js-email").forEach((a) => { a.href = `mailto:${SITE.email}`; });
+// No real email yet: hide the address and the enquiry button rather than show a made-up one
+if (!SITE.email) document.querySelectorAll(".js-email, #enquire").forEach((el) => el.remove());
 const markEl = document.querySelector(".mark");
 if (markEl) {
   markEl.setAttribute("aria-label", `${SITE.name}, home`);
@@ -61,7 +70,8 @@ const portraitArt = svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
   <circle cx="400" cy="400" r="138" fill="#4a3f37"/>
   <path d="M150 1000c0-180 112-316 250-316s250 136 250 316z" fill="#4a3f37"/>
 </svg>`);
-const portraitSrc = SITE.portrait || portraitArt;
+const portraitSrc = SITE.portrait || SITE.standIn?.src || portraitArt;
+const portraitAlt = SITE.portrait ? SITE.fullName : SITE.standIn?.caption || "";
 
 // ---------- Media ----------
 // Aidai's files live in images/ and videos/ (copied from the old Wix site).
@@ -110,10 +120,10 @@ const PROJECTS = [
       title: "How <em>Calla Lily</em> came together",
       intro: "From glass flowers to a short film, made together with a visual effects student.",
       steps: [
-        { label: "Inspiration", title: "Flowers made of glass", text: "The idea came from Dale Chihuly's glass flowers: a calla lily, made of glass.", img: "images/calla-lily/2.webp" },
-        { label: "The model", title: "Sculpting the lily", text: "I modelled the flower in Maya and ZBrush. My model ended up with a complicated number of vertices.", tools: ["Maya", "ZBrush"], img: "images/calla-lily/1.webp" },
-        { label: "Working together", title: "Into a visual effects pipeline", text: "A collaborative project with a visual effects student. Even with the heavy model, together we still managed a great mix of shots.", tools: ["Blender", "Nuke"], img: "images/calla-lily/3.webp" },
-        { label: "The result", title: "The finished film", text: "Glass, light and the final shots.", video: "videos/calla-lily.mp4", wide: true },
+        { label: "Inspiration", title: "Glass flowers", text: "The idea came from Dale Chihuly's glass flowers: a calla lily, made of glass.", img: "images/calla-lily/2.webp" },
+        { label: "The model", title: "Modelling the lily", text: "I modelled the flower in Maya and ZBrush. My model ended up with a complicated number of vertices.", tools: ["Maya", "ZBrush"], img: "images/calla-lily/1.webp" },
+        { label: "Working together", title: "Working with a VFX student", text: "A collaborative project with a visual effects student. Even with the heavy model, together we still managed a great mix of shots.", tools: ["Blender", "Nuke"], img: "images/calla-lily/3.webp" },
+        { label: "The result", title: "The finished film", text: "", video: "videos/calla-lily.mp4", wide: true },
       ],
     },
   },
@@ -593,10 +603,10 @@ const introEl = document.getElementById("intro");
 if (introEl) {
   const img = document.getElementById("intro-portrait");
   img.src = portraitSrc;
-  if (SITE.portrait || SITE.avatar) {
-    img.alt = SITE.fullName;
-    document.getElementById("intro-soon").remove();
-  }
+  img.alt = SITE.avatar ? SITE.fullName : portraitAlt;
+  const caption = document.getElementById("intro-soon");
+  if (SITE.portrait || SITE.avatar || !SITE.standIn) caption.remove();
+  else caption.textContent = SITE.standIn.caption;
   if (SITE.avatar) {
     img.insertAdjacentHTML("afterend", `<video class="autoplay" src="${SITE.avatar}" muted loop playsinline preload="auto" aria-hidden="true"></video>`);
   }
@@ -616,7 +626,7 @@ if (journeyEl) {
   const p = PROJECTS.find((x) => x.slug === slug && x.journey);
   const j = p?.journey;
   if (j) {
-    document.title = `How ${p.title} was made — ${SITE.fullName}`;
+    document.title = `How ${p.title} was made | ${SITE.fullName}`;
     document.getElementById("journey-title").innerHTML = j.title;
     document.getElementById("journey-intro").textContent = j.intro;
     const total = String(j.steps.length).padStart(2, "0");
@@ -628,10 +638,10 @@ if (journeyEl) {
             : `<img src="${st.img}" alt="${p.title}: ${st.label.toLowerCase()}" loading="lazy">`}
         </figure>
         <div class="step__body reveal">
-          <span class="step__count">${String(i + 1).padStart(2, "0")} — ${total}</span>
+          <span class="step__count">${String(i + 1).padStart(2, "0")} / ${total}</span>
           <p class="eyebrow step__label">${st.label}</p>
           <h3 class="step__title">${st.title}</h3>
-          <p class="step__text">${st.text}</p>
+          ${st.text ? `<p class="step__text">${st.text}</p>` : ""}
           ${st.tools?.length ? `<ul class="tags">${st.tools.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
         </div>
       </li>`).join("");
@@ -877,7 +887,7 @@ if (canvasStage) {
 //   Motion Graphics: cards that play in the viewer
 //   2D Art & Animation: a filterable wall
 const CHAPTERS = [
-  { id: "animation", title: "3D Animation", desc: "Models brought to life in Maya: a prop turntable, a VFX collaboration and a game asset." },
+  { id: "animation", title: "3D Animation", desc: "Animated in Maya: a prop turntable, a VFX collaboration and a game asset." },
   { id: "stills", title: "3D Stills", desc: "Still renders. Modelling, sculpting, materials and light." },
   { id: "motion", title: "Motion Graphics", desc: "Compositing and editing in After Effects, picked up alongside 3D studies." },
   { id: "art", title: "2D Art & Animation", desc: "Illustration, character design, life studies and storyboards." },
@@ -999,16 +1009,16 @@ if (projectsEl) {
     const chip = e.target.closest("[data-filter]");
     if (play) {
       const p = bySlug(play.dataset.play);
-      openViewer([{ type: "video", src: p.video, caption: `${p.title} — ${p.kind}` }], 0, play);
+      openViewer([{ type: "video", src: p.video, caption: `${p.title} · ${p.kind}` }], 0, play);
     } else if (full) {
       // Open on whichever still is showing; the viewer can then step through them all
       const p = bySlug(full.dataset.full);
-      const items = p.stills.map((s, k) => ({ type: "image", src: s.full, caption: `${p.title} — still ${k + 1} / ${p.stills.length}` }));
+      const items = p.stills.map((s, k) => ({ type: "image", src: s.full, caption: `${p.title} · still ${k + 1} / ${p.stills.length}` }));
       openViewer(items, embers[p.slug].current(), full);
     } else if (pick) {
       embers[pick.closest(".project").id].go(Number(pick.dataset.still));
     } else if (clip) {
-      const items = MOTION.map((m) => ({ type: m.youtube ? "youtube" : "video", src: m.youtube || m.video, caption: `${m.title} — ${m.label}` }));
+      const items = MOTION.map((m) => ({ type: m.youtube ? "youtube" : "video", src: m.youtube || m.video, caption: `${m.title} · ${m.label}` }));
       openViewer(items, Number(clip.dataset.clip), clip);
     } else if (art) {
       // Step through only the drawings the filter is showing
@@ -1037,8 +1047,16 @@ if (projectsEl) {
 const aboutPortrait = document.getElementById("portrait");
 if (aboutPortrait) {
   aboutPortrait.src = portraitSrc;
-  if (SITE.portrait) aboutPortrait.alt = SITE.fullName;
+  aboutPortrait.alt = portraitAlt;
 }
+// Location, experience and education only show once they're filled in
+if (!SITE.location) document.querySelector(".about__loc")?.remove();
+[["experience", SITE.experience], ["education", SITE.education]].forEach(([id, rows]) => {
+  const list = document.getElementById(id);
+  if (!list) return;
+  if (!rows?.length) list.parentElement.remove();
+  else list.innerHTML = rows.map(([place, detail]) => `<li><span>${place}</span><span>${detail}</span></li>`).join("");
+});
 const toolkitEl = document.getElementById("toolkit");
 if (toolkitEl) toolkitEl.innerHTML = SITE.toolkit.map((t) => `<li>${t}</li>`).join("");
 // ---------- Social icons ----------
@@ -1071,14 +1089,18 @@ document.querySelectorAll(".footer__links").forEach((nav) => {
 });
 
 // ---------- Upcoming ----------
-// What she's making next. Placeholders until Aidai fills them in.
+// What she's making next, in her words. While the list is empty, Upcoming is left out of the menus.
+// An entry looks like:
+// { status: "progress", when: "Spring 2027", title: "Short film", text: "What it is and where it's at.", tags: ["Maya"], img: "images/…" }
 // status: "progress" (in progress), "planned" or "idea". `img` (a work-in-progress still) is optional.
 const UPCOMING = [
-  { status: "progress", when: "Date", title: "Next short film", text: "Placeholder: a line or two on what it is and where it's at. Work-in-progress stills can go here too.", tags: ["Maya", "Animation"] },
-  { status: "planned", when: "Date", title: "Character series", text: "Placeholder: what's planned, and what she wants to try with it.", tags: ["ZBrush", "Look development"] },
-  { status: "idea", when: "Someday", title: "Illustrated story", text: "Placeholder: an idea she's sketching around.", tags: ["2D", "Storyboards"] },
 ];
 const STATUS = { progress: "In progress", planned: "Planned", idea: "Idea" };
+if (!UPCOMING.length) {
+  document.querySelectorAll('a[href="upcoming.html"]').forEach((a) => (a.closest(".backdrop__nav li") || a).remove());
+  document.querySelectorAll(".backdrop__nav li > a > span:first-child").forEach((n, i) => { n.textContent = String(i + 1).padStart(2, "0"); });
+  document.querySelector(".upcoming .up-list")?.insertAdjacentHTML("afterend", '<p class="up-empty">Nothing to share yet.</p>');
+}
 const upEl = document.getElementById("upcoming-list");
 if (upEl) {
   upEl.innerHTML = UPCOMING.map((u, i) => `
@@ -1093,19 +1115,14 @@ if (upEl) {
 
 // ---------- Work with (the business page) ----------
 // What she offers, each linking back to examples on the Work page, and how working together goes.
-// The steps are placeholders: change them to how Aidai likes to work.
+// STEPS is how working with her goes, in her words: [title, text] pairs. The section hides while it's empty.
 const SERVICES = [
   { title: "3D modelling & look development", text: "Props and objects modelled in Maya and ZBrush, with materials and lighting.", href: "work.html#stills", img: "images/rain-doll/1.webp" },
   { title: "3D animation", text: "Turntables and short animated pieces, from the model to the final render.", href: "work.html#animation", img: "images/plough-fan/poster.webp" },
   { title: "Motion graphics", text: "Short animated pieces put together in After Effects.", href: "work.html#motion", img: MOTION[0].poster },
   { title: "Illustration & 2D", text: "Drawings, character studies and storyboards.", href: "work.html#art", img: ART[1].full },
 ];
-const STEPS = [
-  ["Say hello", "Send a short note about the project, the timeline and the budget."],
-  ["Talk it through", "A quick call to agree on what's needed and by when."],
-  ["First look", "Early sketches or blockouts, to check the direction before the final work."],
-  ["Delivery", "Final renders and files, with the agreed rounds of changes."],
-];
+const STEPS = [];
 const servicesEl = document.getElementById("services");
 if (servicesEl) {
   servicesEl.innerHTML = SERVICES.map((sv, i) => `
@@ -1115,8 +1132,11 @@ if (servicesEl) {
       <p class="service__text">${sv.text}</p>
       <span class="service__link">See examples →</span>
     </a>`).join("");
-  document.getElementById("steps").innerHTML = STEPS.map(([title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p></li>`).join("");
-  document.getElementById("enquire").href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project enquiry for ${SITE.name}`)}`;
+  const stepsEl = document.getElementById("steps");
+  if (STEPS.length) stepsEl.innerHTML = STEPS.map(([title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p></li>`).join("");
+  else stepsEl.closest("section").remove();
+  if (SITE.email) document.getElementById("enquire").href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project enquiry for ${SITE.name}`)}`;
+  if (!SITE.availability) document.querySelector(".availability")?.remove();
 }
 
 // ---------- Inline loops (showreel and project stages) ----------
